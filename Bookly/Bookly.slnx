@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../Bookly.Sql/Bookly.Sql.csproj" Id="58ec574c-2ef5-4432-8294-cc1ff968daf7" />
+  <Project Path="Bookly.csproj" />
+</Solution>

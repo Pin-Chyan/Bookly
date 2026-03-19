@@ -1,0 +1,9 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/Bookly/.vs
+/Bookly/obj
+/Bookly.Sql/obj
+/Bookly.Sql/bin/Debug/net10.0
