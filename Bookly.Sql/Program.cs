@@ -39,4 +39,23 @@ foreach (var name in orderedFiles)
 }
 
 Console.WriteLine("------------------------------------------");
+Console.WriteLine("Seed Data");
+var seedPath = Path.Combine(AppContext.BaseDirectory, "SeedData");
+foreach (var name in orderedFiles)
+{
+    var tableName = Path.GetFileNameWithoutExtension(name);
+    var seedFile = Path.Combine(seedPath, $"{tableName}.Seed.sql");
+    if (!File.Exists(seedFile))
+        continue;
+
+    var sql = File.ReadAllText(seedFile).Trim();
+    if (string.IsNullOrEmpty(sql))
+        continue;
+
+    Console.WriteLine($"Seeded: {tableName}");
+    using var cmd = new SqlCommand(sql, connection);
+    cmd.ExecuteNonQuery();
+}
+
+Console.WriteLine("------------------------------------------");
 Console.WriteLine("All scripts executed successfully!");

@@ -1,6 +1,6 @@
-Organisations.sql
+Branches.sql
 Users.sql
-Resources.sql
-Availability.sql
-AuthSessions.sql
-Bookings.sql
+Services.sql
+Slots.sql
+Appointments.sql
+Notifications.sql

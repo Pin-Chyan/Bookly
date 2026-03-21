@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bookly.Entity.Models
 {
-    public class Appointments
+    public class Appointment
     {
         [Column("pkAppointmentId")]
         public int Id { get; set; }

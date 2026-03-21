@@ -1,6 +1,0 @@
-@Bookly_HostAddress = http://localhost:5244
-
-GET {{Bookly_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
