@@ -1,7 +1,10 @@
-﻿namespace Bookly.Entity.Models
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Bookly.Entity.Models
 {
     public class Users
     {
+        [Column("pkUserId")]
         public int Id { get; set; }
 
         public string FirstName { get; set; }
@@ -13,6 +16,11 @@
         public string PasswordHash { get; set; }
 
         public string PhoneNumber { get; set; }
+
+        public string Role { get; set; }
+
+        [Column("fkBranchId")]
+        public int? BranchId { get; set; }
 
         public DateTime CreatedAt { get; set; }
     }
