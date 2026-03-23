@@ -8,6 +8,9 @@ namespace Bookly.Entity.Models
         [Column("pkUserId")]
         public long Id { get; set; }
 
+        [Column("fkBranchId")]
+        public long? BranchId { get; set; }
+
         public string FirstName { get; set; }
 
         public string LastName { get; set; }
@@ -19,9 +22,6 @@ namespace Bookly.Entity.Models
         public string PhoneNumber { get; set; }
 
         public string Role { get; set; }
-
-        [Column("fkBranchId")]
-        public long? BranchId { get; set; }
 
         public DateTime CreatedAt { get; set; }
     }
