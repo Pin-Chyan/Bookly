@@ -2,52 +2,52 @@
 {
     public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : class
     {
-        private readonly ApplicationContext _dbContext;
+        private readonly ApplicationContext context;
 
-        public GenericRepository(ApplicationContext dbContext)
+        public GenericRepository(ApplicationContext context)
         {
-            _dbContext = dbContext;
+            this.context = context;
         }
 
         public Task<IQueryable<TEntity>> GetAllAsync()
         {
-            var query = _dbContext.Set<TEntity>().AsQueryable();
+            var query = this.context.Set<TEntity>().AsQueryable();
 
             return Task.FromResult(query);
         }
 
-        public async Task<TEntity?> GetByIdAsync(object id)
+        public async Task<TEntity?> GetByIdAsync(long id)
         {
-            return await _dbContext.Set<TEntity>().FindAsync(id);
+            return await this.context.Set<TEntity>().FindAsync(id);
         }
 
         public async Task InsertAsync(TEntity entity)
         {
-            _dbContext.Set<TEntity>().Add(entity);
-            await _dbContext.SaveChangesAsync();
+            this.context.Set<TEntity>().Add(entity);
+            await this.context.SaveChangesAsync();
         }
 
         public async Task InsertRangeAsync(IEnumerable<TEntity> entities)
         {
-            _dbContext.Set<TEntity>().AddRange(entities);
-            await _dbContext.SaveChangesAsync();
+            this.context.Set<TEntity>().AddRange(entities);
+            await this.context.SaveChangesAsync();
         }
 
         public async Task UpdateAsync(TEntity entity)
         {
-            _dbContext.Set<TEntity>().Update(entity);
-            await _dbContext.SaveChangesAsync();
+            this.context.Set<TEntity>().Update(entity);
+            await this.context.SaveChangesAsync();
         }
 
-        public async Task DeleteAsync(object id)
+        public async Task DeleteAsync(long id)
         {
-            var entity = await _dbContext.Set<TEntity>().FindAsync(id);
+            var entity = await this.context.Set<TEntity>().FindAsync(id);
 
             if (entity != null)
             {
-                _dbContext.Set<TEntity>().Remove(entity);
+                this.context.Set<TEntity>().Remove(entity);
 
-                await _dbContext.SaveChangesAsync();
+                await this.context.SaveChangesAsync();
             }
         }
     }

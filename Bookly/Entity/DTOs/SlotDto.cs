@@ -2,11 +2,11 @@ namespace Bookly.Entity.DTOs
 {
     public class SlotDto
     {
-        public int Id { get; set; }
+        public long Id { get; set; }
 
-        public int BranchId { get; set; }
+        public long BranchId { get; set; }
 
-        public int ServiceId { get; set; }
+        public long ServiceId { get; set; }
 
         public DateOnly SlotDate { get; set; }
 

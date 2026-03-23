@@ -4,7 +4,7 @@
     {
         Task<IQueryable<TEntity>> GetAllAsync();
 
-        Task<TEntity?> GetByIdAsync(object id);
+        Task<TEntity?> GetByIdAsync(long id);
 
         Task InsertAsync(TEntity entity);
 
@@ -12,6 +12,6 @@
 
         Task UpdateAsync(TEntity entity);
 
-        Task DeleteAsync(object id);
+        Task DeleteAsync(long id);
     }
 }

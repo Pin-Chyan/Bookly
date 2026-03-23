@@ -2,16 +2,17 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bookly.Entity.Models
 {
+    [Table("Slots")]
     public class Slot
     {
         [Column("pkSlotId")]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [Column("fkBranchId")]
-        public int BranchId { get; set; }
+        public long BranchId { get; set; }
 
         [Column("fkServiceId")]
-        public int ServiceId { get; set; }
+        public long ServiceId { get; set; }
 
         public DateOnly SlotDate { get; set; }
 

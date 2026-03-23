@@ -21,6 +21,10 @@ builder.Services.AddAutoMapper(typeof(UserMappingProfile).Assembly);
 
 var modelBuilder = new ODataConventionModelBuilder();
 modelBuilder.EntitySet<User>("User");
+modelBuilder.EntitySet<Branch>("Branch");
+modelBuilder.EntitySet<BookableService>("BookableService");
+modelBuilder.EntitySet<Slot>("Slot");
+modelBuilder.EntitySet<Appointment>("Appointment");
 
 builder.Services.AddControllers()
     .AddOData(options => options

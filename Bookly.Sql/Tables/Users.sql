@@ -1,6 +1,6 @@
 CREATE TABLE [Users] (
-    [pkUserId]      INT             PRIMARY KEY IDENTITY(1,1),
-    [fkBranchId]    INT             FOREIGN KEY REFERENCES [Branches]([pkBranchId]),
+    [pkUserId]      BIGINT          PRIMARY KEY IDENTITY(1,1),
+    [fkBranchId]    BIGINT          FOREIGN KEY REFERENCES [Branches]([pkBranchId]),
     [FirstName]     VARCHAR(100),
     [LastName]      VARCHAR(100),
     [Email]         VARCHAR(150)    UNIQUE NOT NULL,

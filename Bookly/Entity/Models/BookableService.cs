@@ -2,13 +2,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bookly.Entity.Models
 {
-    public class Services
+    [Table("Services")]
+    public class BookableService
     {
         [Column("pkServiceId")]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [Column("fkBranchId")]
-        public int BranchId { get; set; }
+        public long BranchId { get; set; }
 
         public string Name { get; set; }
 

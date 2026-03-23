@@ -1,5 +1,5 @@
 CREATE TABLE [Branches] (
-    [pkBranchId]    INT             PRIMARY KEY IDENTITY(1,1),
+    [pkBranchId]    BIGINT          PRIMARY KEY IDENTITY(1,1),
     [Name]          VARCHAR(150)    NOT NULL,
     [Address]       VARCHAR(255),
     [Phone]         VARCHAR(20),

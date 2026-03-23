@@ -21,6 +21,18 @@ namespace Bookly.Repository
         {
             modelBuilder.Entity<User>()
                 .HasKey(_ => _.Id);
+
+            modelBuilder.Entity<Branch>()
+                .HasKey(_ => _.Id);
+
+            modelBuilder.Entity<BookableService>()
+                .HasKey(_ => _.Id);
+
+            modelBuilder.Entity<Slot>()
+                .HasKey(_ => _.Id);
+
+            modelBuilder.Entity<Appointment>()
+                .HasKey(_ => _.Id);
         }
     }
 }

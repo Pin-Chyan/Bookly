@@ -5,17 +5,17 @@ using Bookly.Service;
 
 namespace Bookly.Controllers
 {
-    public class UserController : ODataControllerBase<UserDto, User, int>
+    public class UserController : ODataControllerBase<UserDto, User, long>
     {
-        private readonly IMapper _mapper;
+        private readonly IMapper mapper;
 
         public UserController(IGenericService<User> service, IMapper mapper) : base(service)
         {
-            _mapper = mapper;
+            this.mapper = mapper;
         }
 
-        protected override UserDto ToDto(User entity) => _mapper.Map<UserDto>(entity);
+        protected override UserDto ToDto(User entity) => this.mapper.Map<UserDto>(entity);
 
-        protected override User ToEntity(UserDto dto) => _mapper.Map<User>(dto);
+        protected override User ToEntity(UserDto dto) => this.mapper.Map<User>(dto);
     }
 }

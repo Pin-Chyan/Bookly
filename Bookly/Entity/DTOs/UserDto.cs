@@ -2,7 +2,7 @@ namespace Bookly.Entity.DTOs
 {
     public class UserDto
     {
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         public string FirstName { get; set; }
 
@@ -14,7 +14,7 @@ namespace Bookly.Entity.DTOs
 
         public string Role { get; set; }
 
-        public int? BranchId { get; set; }
+        public long? BranchId { get; set; }
 
         public DateTime CreatedAt { get; set; }
     }

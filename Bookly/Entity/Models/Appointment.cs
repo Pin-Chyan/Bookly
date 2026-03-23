@@ -2,19 +2,20 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bookly.Entity.Models
 {
+    [Table("Appointments")]
     public class Appointment
     {
         [Column("pkAppointmentId")]
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [Column("fkClientId")]
-        public int ClientId { get; set; }
+        public long ClientId { get; set; }
 
         [Column("fkSlotId")]
-        public int SlotId { get; set; }
+        public long SlotId { get; set; }
 
         [Column("fkServiceId")]
-        public int ServiceId { get; set; }
+        public long ServiceId { get; set; }
 
         public string Status { get; set; }
 

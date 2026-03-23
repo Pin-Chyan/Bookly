@@ -18,6 +18,7 @@ namespace Bookly.Controllers
         }
 
         protected abstract TDtoEntity ToDto(TDbEntity entity);
+
         protected abstract TDbEntity ToEntity(TDtoEntity dto);
 
         [EnableQuery]
