@@ -1,0 +1,30 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:5244/odata/BookableService
+  auth: inherit
+
+headers:
+  - name: Content-Type
+    value: application/json
+    enabled: true
+
+body:
+  mode: json
+  json: |-
+    {
+      "branchId": 1,
+      "name": "Haircut",
+      "durationMins": 30,
+      "isActive": true
+    }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,35 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+docs: |
+  ## GET All Branches — OData
+
+  This endpoint supports OData query options for filtering, sorting, and pagination.
+
+  | Option | Description | Example |
+  |---|---|---|
+  | `$filter` | Filter by condition | `$filter=IsActive eq true` |
+  | `$select` | Return specific fields only | `$select=Id,Name,Phone` |
+  | `$orderby` | Sort results | `$orderby=Name asc` |
+  | `$top` | Limit number of results | `$top=10` |
+  | `$skip` | Skip N results (pagination) | `$skip=20` |
+  | `$count` | Include total record count | `$count=true` |
+
+  ### Examples
+  - Active branches only: `GET /odata/Branch?$filter=IsActive eq true`
+  - Paginate page 2 (10 per page): `GET /odata/Branch?$top=10&$skip=10`
+  - Only names + addresses: `GET /odata/Branch?$select=Id,Name,Address`
+  - Sorted by name: `GET /odata/Branch?$orderby=Name asc`
+
+http:
+  method: GET
+  url: http://localhost:5244/odata/Branch
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

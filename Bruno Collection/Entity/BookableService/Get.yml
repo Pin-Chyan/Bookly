@@ -1,0 +1,35 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+docs: |
+  ## GET All Bookable Services — OData
+
+  This endpoint supports OData query options for filtering, sorting, and pagination.
+
+  | Option | Description | Example |
+  |---|---|---|
+  | `$filter` | Filter by condition | `$filter=IsActive eq true` |
+  | `$select` | Return specific fields only | `$select=Id,Name,DurationMins` |
+  | `$orderby` | Sort results | `$orderby=Name asc` |
+  | `$top` | Limit number of results | `$top=10` |
+  | `$skip` | Skip N results (pagination) | `$skip=20` |
+  | `$count` | Include total record count | `$count=true` |
+
+  ### Examples
+  - Active services only: `GET /odata/BookableService?$filter=IsActive eq true`
+  - Services for a branch: `GET /odata/BookableService?$filter=BranchId eq 1`
+  - Short services (under 30 min): `GET /odata/BookableService?$filter=DurationMins lt 30`
+  - Sorted by duration: `GET /odata/BookableService?$orderby=DurationMins asc`
+
+http:
+  method: GET
+  url: http://localhost:5244/odata/BookableService
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

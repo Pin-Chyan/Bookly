@@ -1,0 +1,35 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+docs: |
+  ## GET All Slots — OData
+
+  This endpoint supports OData query options for filtering, sorting, and pagination.
+
+  | Option | Description | Example |
+  |---|---|---|
+  | `$filter` | Filter by condition | `$filter=IsBlocked eq false` |
+  | `$select` | Return specific fields only | `$select=Id,SlotDate,StartTime,EndTime` |
+  | `$orderby` | Sort results | `$orderby=SlotDate asc,StartTime asc` |
+  | `$top` | Limit number of results | `$top=10` |
+  | `$skip` | Skip N results (pagination) | `$skip=20` |
+  | `$count` | Include total record count | `$count=true` |
+
+  ### Examples
+  - Available slots: `GET /odata/Slot?$filter=IsBlocked eq false`
+  - Slots for a branch: `GET /odata/Slot?$filter=BranchId eq 1`
+  - Slots on a date: `GET /odata/Slot?$filter=SlotDate eq 2026-04-01`
+  - Slots with capacity remaining: `GET /odata/Slot?$filter=BookedCount lt Capacity`
+
+http:
+  method: GET
+  url: http://localhost:5244/odata/Slot
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

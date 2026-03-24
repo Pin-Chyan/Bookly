@@ -1,0 +1,32 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:5244/odata/Appointment(1)
+  auth: inherit
+
+headers:
+  - name: Content-Type
+    value: application/json
+    enabled: true
+
+body:
+  mode: json
+  json: |-
+    {
+      "id": 1,
+      "clientId": 1,
+      "slotId": 1,
+      "serviceId": 1,
+      "status": "Confirmed",
+      "notes": "Confirmed by staff"
+    }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

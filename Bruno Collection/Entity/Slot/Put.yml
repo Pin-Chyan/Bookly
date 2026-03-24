@@ -1,0 +1,35 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:5244/odata/Slot(1)
+  auth: inherit
+
+headers:
+  - name: Content-Type
+    value: application/json
+    enabled: true
+
+body:
+  mode: json
+  json: |-
+    {
+      "id": 1,
+      "branchId": 1,
+      "serviceId": 1,
+      "slotDate": "2026-04-01",
+      "startTime": "09:00:00",
+      "endTime": "09:30:00",
+      "capacity": 10,
+      "bookedCount": 0,
+      "isBlocked": false
+    }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,31 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:5244/odata/Branch(1)
+  auth: inherit
+
+headers:
+  - name: Content-Type
+    value: application/json
+    enabled: true
+
+body:
+  mode: json
+  json: |-
+    {
+      "id": 1,
+      "name": "Main Branch Updated",
+      "address": "456 Updated St, City",
+      "phone": "+0987654321",
+      "isActive": true
+    }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

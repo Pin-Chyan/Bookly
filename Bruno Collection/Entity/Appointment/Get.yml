@@ -1,0 +1,35 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+docs: |
+  ## GET All Appointments — OData
+
+  This endpoint supports OData query options for filtering, sorting, and pagination.
+
+  | Option | Description | Example |
+  |---|---|---|
+  | `$filter` | Filter by condition | `$filter=Status eq 'Confirmed'` |
+  | `$select` | Return specific fields only | `$select=Id,Status,BookedAt` |
+  | `$orderby` | Sort results | `$orderby=BookedAt desc` |
+  | `$top` | Limit number of results | `$top=10` |
+  | `$skip` | Skip N results (pagination) | `$skip=20` |
+  | `$count` | Include total record count | `$count=true` |
+
+  ### Examples
+  - Confirmed appointments: `GET /odata/Appointment?$filter=Status eq 'Confirmed'`
+  - Appointments for a client: `GET /odata/Appointment?$filter=ClientId eq 1`
+  - Appointments for a slot: `GET /odata/Appointment?$filter=SlotId eq 3`
+  - Recent first: `GET /odata/Appointment?$orderby=BookedAt desc`
+
+http:
+  method: GET
+  url: http://localhost:5244/odata/Appointment
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
