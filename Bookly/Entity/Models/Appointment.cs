@@ -1,3 +1,4 @@
+using Bookly.Entity.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bookly.Entity.Models
@@ -17,7 +18,7 @@ namespace Bookly.Entity.Models
         [Column("fkServiceId")]
         public long ServiceId { get; set; }
 
-        public string Status { get; set; }
+        public EnumAppointmentStatus Status { get; set; }
 
         public string? Notes { get; set; }
 

@@ -1,3 +1,4 @@
+using Bookly.Entity.Enums;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bookly.Entity.Models
@@ -21,7 +22,7 @@ namespace Bookly.Entity.Models
 
         public string PhoneNumber { get; set; }
 
-        public string Role { get; set; }
+        public EnumUserRole Role { get; set; }
 
         public DateTime CreatedAt { get; set; }
     }

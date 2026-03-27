@@ -44,7 +44,7 @@ namespace Bookly.Controllers
             {
             new Claim("sub",      user.Id.ToString()),
             new Claim("branchId", user.BranchId.ToString()),
-            new Claim("role",     user.Role),
+            new Claim("role",     user.Role.ToString()),
             new Claim("email",    user.Email),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(JwtRegisteredClaimNames.Iat,

@@ -1,3 +1,5 @@
+using Bookly.Entity.Enums;
+
 namespace Bookly.Entity.DTOs
 {
     public class UserDto
@@ -12,7 +14,7 @@ namespace Bookly.Entity.DTOs
 
         public string PhoneNumber { get; set; }
 
-        public string Role { get; set; }
+        public EnumUserRole Role { get; set; }
 
         public long? BranchId { get; set; }
 

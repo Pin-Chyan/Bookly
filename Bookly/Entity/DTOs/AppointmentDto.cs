@@ -1,3 +1,5 @@
+using Bookly.Entity.Enums;
+
 namespace Bookly.Entity.DTOs
 {
     public class AppointmentDto
@@ -10,7 +12,7 @@ namespace Bookly.Entity.DTOs
 
         public long ServiceId { get; set; }
 
-        public string Status { get; set; }
+        public EnumAppointmentStatus Status { get; set; }
 
         public string? Notes { get; set; }
 
