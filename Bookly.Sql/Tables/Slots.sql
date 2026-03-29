@@ -1,6 +1,6 @@
 CREATE TABLE [Slots] (
     [pkSlotId]          BIGINT          PRIMARY KEY IDENTITY(1,1),
-    [fkAppointmentId]   BIGINT          NOT NULL FOREIGN KEY REFERENCES [Appointments]([pkAppointmentId]),
+    [fkScheduleId]      BIGINT          NULL FOREIGN KEY REFERENCES [Schedules]([pkScheduleId]),
     [fkBranchId]        BIGINT          NOT NULL FOREIGN KEY REFERENCES [Branches]([pkBranchId]),
     [fkServiceId]       BIGINT          NOT NULL FOREIGN KEY REFERENCES [Services]([pkServiceId]),
     [SlotDate]          DATE            NOT NULL,

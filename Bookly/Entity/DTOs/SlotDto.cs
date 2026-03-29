@@ -4,7 +4,7 @@ namespace Bookly.Entity.DTOs
     {
         public long Id { get; set; }
 
-        public long AppointmentId { get; set; }
+        public long? ScheduleId { get; set; }
 
         public long BranchId { get; set; }
 

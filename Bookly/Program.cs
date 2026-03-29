@@ -37,6 +37,7 @@ builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepositor
 builder.Services.AddScoped(typeof(IGenericService<>), typeof(GenericService<>));
 builder.Services.AddScoped<ISlotService, SlotService>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+builder.Services.AddScoped<IScheduleService, ScheduleService>();
 builder.Services.AddAutoMapper(typeof(UserMappingProfile).Assembly);
 
 var modelBuilder = new ODataConventionModelBuilder();
@@ -45,6 +46,7 @@ modelBuilder.EntitySet<Branch>("Branch");
 modelBuilder.EntitySet<BookableService>("BookableService");
 modelBuilder.EntitySet<Slot>("Slot");
 modelBuilder.EntitySet<Appointment>("Appointment");
+modelBuilder.EntitySet<Schedule>("Schedule");
 
 builder.Services.AddControllers()
     .AddOData(options => options

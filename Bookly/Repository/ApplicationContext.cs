@@ -33,6 +33,9 @@ namespace Bookly.Repository
 
             modelBuilder.Entity<Appointment>()
                 .HasKey(_ => _.Id);
+
+            modelBuilder.Entity<Schedule>()
+                .HasKey(_ => _.Id);
         }
     }
 }

@@ -8,8 +8,8 @@ namespace Bookly.Entity.Models
         [Column("pkSlotId")]
         public long Id { get; set; }
 
-        [Column("fkAppointmentId")]
-        public long AppointmentId { get; set; }
+        [Column("fkScheduleId")]
+        public long? ScheduleId { get; set; }
 
         [Column("fkBranchId")]
         public long BranchId { get; set; }

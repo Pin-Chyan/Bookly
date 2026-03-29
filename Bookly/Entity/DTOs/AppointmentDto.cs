@@ -6,21 +6,15 @@ namespace Bookly.Entity.DTOs
     {
         public long Id { get; set; }
 
-        public long BranchId { get; set; }
+        public long SlotId { get; set; }
 
-        public long ServiceId { get; set; }
-
-        public DateOnly AppointmentDate { get; set; }
-
-        public TimeOnly StartTime { get; set; }
-
-        public TimeOnly EndTime { get; set; }
-
-        public int SessionDurationMins { get; set; }
+        public long ClientId { get; set; }
 
         public EnumAppointmentStatus Status { get; set; }
 
         public string? Notes { get; set; }
+
+        public string ConfirmationCode { get; set; } = string.Empty;
 
         public DateTime CreatedAt { get; set; }
 
