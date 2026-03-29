@@ -1,4 +1,4 @@
-﻿using Bookly.Service;
+﻿using Bookly.Service.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Deltas;
 using Microsoft.AspNetCore.OData.Query;

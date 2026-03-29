@@ -4,6 +4,8 @@ namespace Bookly.Entity.DTOs
     {
         public long Id { get; set; }
 
+        public long AppointmentId { get; set; }
+
         public long BranchId { get; set; }
 
         public long ServiceId { get; set; }
@@ -13,10 +15,6 @@ namespace Bookly.Entity.DTOs
         public TimeOnly StartTime { get; set; }
 
         public TimeOnly EndTime { get; set; }
-
-        public int Capacity { get; set; }
-
-        public int BookedCount { get; set; }
 
         public bool IsBlocked { get; set; }
     }

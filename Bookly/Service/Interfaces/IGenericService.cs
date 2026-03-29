@@ -1,4 +1,4 @@
-﻿namespace Bookly.Service
+namespace Bookly.Service.Interfaces
 {
     public interface IGenericService<TEntity> where TEntity : class
     {
@@ -7,6 +7,8 @@
         Task<TEntity?> GetByIdAsync(long id);
 
         Task<TEntity> AddAsync(TEntity entity);
+
+        Task AddRangeAsync(IEnumerable<TEntity> entities);
 
         Task<TEntity?> UpdateAsync(long id, TEntity entity);
 

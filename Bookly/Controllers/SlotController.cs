@@ -1,7 +1,7 @@
 using AutoMapper;
 using Bookly.Entity.DTOs;
 using Bookly.Entity.Models;
-using Bookly.Service;
+using Bookly.Service.Interfaces;
 
 namespace Bookly.Controllers
 {
@@ -9,7 +9,7 @@ namespace Bookly.Controllers
     {
         private readonly IMapper mapper;
 
-        public SlotController(IGenericService<Slot> service, IMapper mapper) : base(service)
+        public SlotController(ISlotService service, IMapper mapper) : base(service)
         {
             this.mapper = mapper;
         }

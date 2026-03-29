@@ -2,6 +2,7 @@ using Bookly.Entity.Mappings;
 using Bookly.Entity.Models;
 using Bookly.Repository;
 using Bookly.Service;
+using Bookly.Service.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
@@ -34,6 +35,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 // TODO: move to its own file register of services
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped(typeof(IGenericService<>), typeof(GenericService<>));
+builder.Services.AddScoped<ISlotService, SlotService>();
+builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 builder.Services.AddAutoMapper(typeof(UserMappingProfile).Assembly);
 
 var modelBuilder = new ODataConventionModelBuilder();

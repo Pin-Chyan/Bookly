@@ -1,4 +1,5 @@
-﻿using Bookly.Repository;
+using Bookly.Repository;
+using Bookly.Service.Interfaces;
 
 namespace Bookly.Service
 {
@@ -21,10 +22,15 @@ namespace Bookly.Service
             return await this.repository.GetByIdAsync(id);
         }
 
-        public async Task<TEntity> AddAsync(TEntity entity)
+        public virtual async Task<TEntity> AddAsync(TEntity entity)
         {
             await this.repository.InsertAsync(entity);
             return entity;
+        }
+
+        public async Task AddRangeAsync(IEnumerable<TEntity> entities)
+        {
+            await this.repository.InsertRangeAsync(entities);
         }
 
         public async Task<TEntity?> UpdateAsync(long id, TEntity entity)

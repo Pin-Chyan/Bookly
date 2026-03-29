@@ -8,6 +8,9 @@ namespace Bookly.Entity.Models
         [Column("pkSlotId")]
         public long Id { get; set; }
 
+        [Column("fkAppointmentId")]
+        public long AppointmentId { get; set; }
+
         [Column("fkBranchId")]
         public long BranchId { get; set; }
 
@@ -19,10 +22,6 @@ namespace Bookly.Entity.Models
         public TimeOnly StartTime { get; set; }
 
         public TimeOnly EndTime { get; set; }
-
-        public int Capacity { get; set; }
-
-        public int BookedCount { get; set; }
 
         public bool IsBlocked { get; set; }
     }

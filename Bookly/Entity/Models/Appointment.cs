@@ -9,20 +9,25 @@ namespace Bookly.Entity.Models
         [Column("pkAppointmentId")]
         public long Id { get; set; }
 
-        [Column("fkClientId")]
-        public long ClientId { get; set; }
-
-        [Column("fkSlotId")]
-        public long SlotId { get; set; }
+        [Column("fkBranchId")]
+        public long BranchId { get; set; }
 
         [Column("fkServiceId")]
         public long ServiceId { get; set; }
+
+        public DateOnly AppointmentDate { get; set; }
+
+        public TimeOnly StartTime { get; set; }
+
+        public TimeOnly EndTime { get; set; }
+
+        public int SessionDurationMins { get; set; }
 
         public EnumAppointmentStatus Status { get; set; }
 
         public string? Notes { get; set; }
 
-        public DateTime BookedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
 
         public DateTime UpdatedAt { get; set; }
     }

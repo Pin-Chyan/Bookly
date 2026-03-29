@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"C:/Users/pc/source/repos/Pin-Chyan/Bookly/Bookly/Documentation/Untitled Collection - 1\" -name \"*.bru\" -delete)",
+      "Bash(find C:UserspcsourcereposPin-ChyanBookly.Appsrc -type f -name *.ts -o -name *.tsx -o -name *.jsx)",
+      "Bash(npx shadcn@latest add table --yes)",
+      "Bash(npm install:*)",
+      "Bash(xargs grep:*)"
+    ]
+  }
+}
