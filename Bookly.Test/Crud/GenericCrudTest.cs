@@ -13,6 +13,8 @@ namespace Bookly.Test.Crud
             {
                 AllowAutoRedirect = true
             });
+
+            httpClient.DefaultRequestHeaders.Add("Prefer", "return=representation");
         }
 
         [Fact]

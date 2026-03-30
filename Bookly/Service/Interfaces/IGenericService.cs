@@ -1,6 +1,8 @@
+using Bookly.Entity.Models;
+
 namespace Bookly.Service.Interfaces
 {
-    public interface IGenericService<TEntity> where TEntity : class
+    public interface IGenericService<TEntity> where TEntity : class, IEntity
     {
         Task<IQueryable<TEntity>> GetAllAsync();
 

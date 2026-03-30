@@ -1,6 +1,9 @@
-﻿namespace Bookly.Repository
+﻿using Bookly.Entity.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bookly.Repository
 {
-    public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : class
+    public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : class, IEntity
     {
         private readonly ApplicationContext context;
 
@@ -18,7 +21,9 @@
 
         public async Task<TEntity?> GetByIdAsync(long id)
         {
-            return await this.context.Set<TEntity>().FindAsync(id);
+            return await this.context.Set<TEntity>()
+                .AsNoTracking()
+                .FirstOrDefaultAsync(_ => _.Id == id);
         }
 
         public async Task InsertAsync(TEntity entity)

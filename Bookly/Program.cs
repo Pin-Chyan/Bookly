@@ -45,7 +45,7 @@ builder.Services.AddAutoMapper(typeof(UserMappingProfile).Assembly);
 var modelBuilder = new ODataConventionModelBuilder();
 modelBuilder.EntitySet<UserDto>("User");
 modelBuilder.EntitySet<BranchDto>("Branch");
-modelBuilder.EntitySet<BookableServiceDto>("BookableService");
+modelBuilder.EntitySet<BookableServiceDto>("Service");
 modelBuilder.EntitySet<SlotDto>("Slot");
 modelBuilder.EntitySet<AppointmentDto>("Appointment");
 modelBuilder.EntitySet<ScheduleDto>("Schedule");

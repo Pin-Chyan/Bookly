@@ -6,7 +6,7 @@ using Bookly.Service.Interfaces;
 
 namespace Bookly.Controllers
 {
-    public class BranchController : ODataControllerBase<BranchDto, Branch, long>
+    public class BranchController : ODataControllerBase<BranchDto, Branch>
     {
         private readonly IMapper mapper;
 

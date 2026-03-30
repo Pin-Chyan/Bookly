@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Bookly.Entity.Models
 {
     [Table("Appointments")]
-    public class Appointment
+    public class Appointment : IEntity
     {
         [Column("pkAppointmentId")]
         public long Id { get; set; }
@@ -18,6 +18,8 @@ namespace Bookly.Entity.Models
         public EnumAppointmentStatus Status { get; set; }
 
         public string? Notes { get; set; }
+
+        public string ConfirmationCode { get; set; } = string.Empty;
 
         public DateTime CreatedAt { get; set; }
 

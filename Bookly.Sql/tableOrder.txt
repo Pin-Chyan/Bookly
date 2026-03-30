@@ -1,6 +1,7 @@
 Branches.sql
 Users.sql
 Services.sql
+Schedules.sql
 Slots.sql
 Appointments.sql
 Notifications.sql

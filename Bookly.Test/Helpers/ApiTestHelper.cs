@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Bookly.Test.Helpers
 {
@@ -7,7 +8,8 @@ namespace Bookly.Test.Helpers
     {
         public static readonly JsonSerializerOptions JsonOptions = new()
         {
-            PropertyNameCaseInsensitive = true
+            PropertyNameCaseInsensitive = true,
+            Converters = { new JsonStringEnumConverter() }
         };
 
         public static StringContent Serialize<T>(T dto) =>

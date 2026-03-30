@@ -6,6 +6,6 @@ CREATE TABLE [Users] (
     [Email]         VARCHAR(150)    UNIQUE NOT NULL,
     [PasswordHash]  VARCHAR(255)    NOT NULL,
     [PhoneNumber]   VARCHAR(20),
-    [Role]          VARCHAR(50)     NOT NULL DEFAULT 'client',
+    [Role]          INT             NOT NULL DEFAULT 2,
     [CreatedAt]     DATETIME        DEFAULT GETDATE()
 );

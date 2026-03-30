@@ -6,7 +6,7 @@ using Bookly.Service.Interfaces;
 
 namespace Bookly.Controllers
 {
-    public class ScheduleController : ODataControllerBase<ScheduleDto, Schedule, long>
+    public class ScheduleController : ODataControllerBase<ScheduleDto, Schedule>
     {
         private readonly IMapper mapper;
 

@@ -6,7 +6,7 @@ using Bookly.Service.Interfaces;
 
 namespace Bookly.Controllers
 {
-    public class SlotController : ODataControllerBase<SlotDto, Slot, long>
+    public class SlotController : ODataControllerBase<SlotDto, Slot>
     {
         private readonly IMapper mapper;
 

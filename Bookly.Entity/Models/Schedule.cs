@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Bookly.Entity.Models
 {
     [Table("Schedules")]
-    public class Schedule
+    public class Schedule : IEntity
     {
         [Column("pkScheduleId")]
         public long Id { get; set; }

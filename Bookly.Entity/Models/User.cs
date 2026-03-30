@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Bookly.Entity.Models
 {
     [Table("Users")]
-    public class User
+    public class User : IEntity
     {
         [Column("pkUserId")]
         public long Id { get; set; }
@@ -18,7 +18,7 @@ namespace Bookly.Entity.Models
 
         public string Email { get; set; }
 
-        public string PasswordHash { get; set; }
+        public string PasswordHash { get; set; } = string.Empty;
 
         public string PhoneNumber { get; set; }
 

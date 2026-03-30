@@ -8,6 +8,6 @@ INSERT INTO [Notifications] ([pkNotificationId], [fkAppointmentId], [Type], [Cha
 (5, 3, 'booking_confirmation', 'email', 'sent', '2026-03-12 10:16:00'),
 (6, 4, 'booking_confirmation', 'email', 'sent', '2026-03-13 11:01:00'),
 (7, 5, 'booking_confirmation', 'email', 'sent', '2026-03-14 07:46:00'),
-(8, 6, 'cancellation', 'email', 'sent', '2026-03-16 08:01:00');
+(8, 5, 'cancellation', 'email', 'sent', '2026-03-16 08:01:00');
 
 SET IDENTITY_INSERT [Notifications] OFF;

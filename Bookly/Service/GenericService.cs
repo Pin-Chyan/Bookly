@@ -1,9 +1,10 @@
+using Bookly.Entity.Models;
 using Bookly.Repository;
 using Bookly.Service.Interfaces;
 
 namespace Bookly.Service
 {
-    public class GenericService<TEntity> : IGenericService<TEntity> where TEntity : class
+    public class GenericService<TEntity> : IGenericService<TEntity> where TEntity : class, IEntity
     {
         protected readonly IGenericRepository<TEntity> repository;
 
