@@ -1,13 +1,15 @@
+using Bookly.Entity.DTOs;
 using Bookly.Entity.Mappings;
-using Bookly.Entity.Models;
 using Bookly.Repository;
 using Bookly.Service;
 using Bookly.Service.Interfaces;
+
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OData.ModelBuilder;
+
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,12 +43,12 @@ builder.Services.AddScoped<IScheduleService, ScheduleService>();
 builder.Services.AddAutoMapper(typeof(UserMappingProfile).Assembly);
 
 var modelBuilder = new ODataConventionModelBuilder();
-modelBuilder.EntitySet<User>("User");
-modelBuilder.EntitySet<Branch>("Branch");
-modelBuilder.EntitySet<BookableService>("BookableService");
-modelBuilder.EntitySet<Slot>("Slot");
-modelBuilder.EntitySet<Appointment>("Appointment");
-modelBuilder.EntitySet<Schedule>("Schedule");
+modelBuilder.EntitySet<UserDto>("User");
+modelBuilder.EntitySet<BranchDto>("Branch");
+modelBuilder.EntitySet<BookableServiceDto>("BookableService");
+modelBuilder.EntitySet<SlotDto>("Slot");
+modelBuilder.EntitySet<AppointmentDto>("Appointment");
+modelBuilder.EntitySet<ScheduleDto>("Schedule");
 
 builder.Services.AddControllers()
     .AddOData(options => options
@@ -71,3 +73,7 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+
+
+public partial class Program { }

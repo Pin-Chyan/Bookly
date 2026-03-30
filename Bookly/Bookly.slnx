@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="../Bookly.Entity/Bookly.Entity.csproj" Id="a87fb049-0426-412f-babb-9f6358529144" />
   <Project Path="../Bookly.Sql/Bookly.Sql.csproj" Id="58ec574c-2ef5-4432-8294-cc1ff968daf7" />
+  <Project Path="../Bookly.Test/Bookly.Test.csproj" Id="51335dbe-9ea7-452b-a584-427a55dbb417" />
   <Project Path="Bookly.csproj" />
 </Solution>
