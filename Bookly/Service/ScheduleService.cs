@@ -28,9 +28,7 @@ namespace Bookly.Service
 
             while (current <= schedule.EndDate)
             {
-                var dayFlag = MapDayOfWeek(current.DayOfWeek);
-
-                if (dayFlag != EnumRecurringDays.None && schedule.RecurringDays.HasFlag(dayFlag))
+                if (IsRecurringDay(schedule, current.DayOfWeek))
                 {
                     var slotStart = schedule.DayStartTime;
 
@@ -57,16 +55,16 @@ namespace Bookly.Service
             return slots;
         }
 
-        private static EnumRecurringDays MapDayOfWeek(DayOfWeek day) => day switch
+        private static bool IsRecurringDay(Schedule schedule, DayOfWeek day) => day switch
         {
-            DayOfWeek.Monday    => EnumRecurringDays.Monday,
-            DayOfWeek.Tuesday   => EnumRecurringDays.Tuesday,
-            DayOfWeek.Wednesday => EnumRecurringDays.Wednesday,
-            DayOfWeek.Thursday  => EnumRecurringDays.Thursday,
-            DayOfWeek.Friday    => EnumRecurringDays.Friday,
-            DayOfWeek.Saturday  => EnumRecurringDays.Saturday,
-            DayOfWeek.Sunday    => EnumRecurringDays.Sunday,
-            _                   => EnumRecurringDays.None
+            DayOfWeek.Monday    => schedule.Monday,
+            DayOfWeek.Tuesday   => schedule.Tuesday,
+            DayOfWeek.Wednesday => schedule.Wednesday,
+            DayOfWeek.Thursday  => schedule.Thursday,
+            DayOfWeek.Friday    => schedule.Friday,
+            DayOfWeek.Saturday  => schedule.Saturday,
+            DayOfWeek.Sunday    => schedule.Sunday,
+            _                   => false
         };
     }
 }

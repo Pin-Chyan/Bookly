@@ -1,13 +1,15 @@
 using System.Net;
+
 using Bookly.Entity.DTOs;
 using Bookly.Test.Crud;
 using Bookly.Test.Helpers;
+
 using Microsoft.AspNetCore.Mvc.Testing;
+
 using Xunit;
 
 namespace Bookly.Test.Entities
 {
-    // Prerequisite: a Branch with Id = 1 must exist.
     public class BookableServiceCrudTest : GenericCrudTest<BookableServiceDto>, IClassFixture<WebApplicationFactory<Program>>
     {
         private BookableServiceDto? service;
@@ -15,7 +17,9 @@ namespace Bookly.Test.Entities
         private const string endpoint = "/odata/Service";
         private const long   branchId = 1;
 
-        public BookableServiceCrudTest(WebApplicationFactory<Program> factory) : base(factory) { }
+        public BookableServiceCrudTest(WebApplicationFactory<Program> factory) : base(factory)
+        {
+        }
 
         public override async Task Create()
         {

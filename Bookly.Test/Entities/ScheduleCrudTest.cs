@@ -1,6 +1,5 @@
 using System.Net;
 using Bookly.Entity.DTOs;
-using Bookly.Entity.Enums;
 using Bookly.Test.Crud;
 using Bookly.Test.Helpers;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -8,7 +7,6 @@ using Xunit;
 
 namespace Bookly.Test.Entities
 {
-    // Prerequisites: a Branch with Id = 1 and a BookableService with Id = 1 must exist.
     public class ScheduleCrudTest : GenericCrudTest<ScheduleDto>, IClassFixture<WebApplicationFactory<Program>>
     {
         private ScheduleDto? schedule;
@@ -31,7 +29,9 @@ namespace Bookly.Test.Entities
                 DayStartTime        = new TimeOnly(9, 0),
                 DayEndTime          = new TimeOnly(17, 0),
                 SessionDurationMins = 60,
-                RecurringDays       = EnumRecurringDays.Weekdays,
+                Monday              = true,
+                Wednesday           = true,
+                Friday              = true,
                 CreatedAt           = DateTime.UtcNow
             };
 
@@ -42,7 +42,9 @@ namespace Bookly.Test.Entities
             Assert.Equal(HttpStatusCode.Created, response.StatusCode);
             schedule = await ApiTestHelper.Deserialize<ScheduleDto>(response);
             Assert.Equal(payload.SessionDurationMins, schedule.SessionDurationMins);
-            Assert.Equal(payload.RecurringDays, schedule.RecurringDays);
+            Assert.Equal(payload.Monday,    schedule.Monday);
+            Assert.Equal(payload.Wednesday, schedule.Wednesday);
+            Assert.Equal(payload.Friday,    schedule.Friday);
             Assert.True(schedule.Id > 0);
         }
 
@@ -75,7 +77,8 @@ namespace Bookly.Test.Entities
                 DayStartTime        = schedule.DayStartTime,
                 DayEndTime          = schedule.DayEndTime,
                 SessionDurationMins = 90,
-                RecurringDays       = EnumRecurringDays.Daily,
+                Tuesday             = true,
+                Thursday            = true,
                 CreatedAt           = schedule.CreatedAt
             };
 
@@ -86,7 +89,8 @@ namespace Bookly.Test.Entities
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             schedule = await ApiTestHelper.Deserialize<ScheduleDto>(response);
             Assert.Equal(payload.SessionDurationMins, schedule.SessionDurationMins);
-            Assert.Equal(payload.RecurringDays, schedule.RecurringDays);
+            Assert.Equal(payload.Tuesday,  schedule.Tuesday);
+            Assert.Equal(payload.Thursday, schedule.Thursday);
         }
 
         public override async Task Delete()

@@ -11,7 +11,7 @@ namespace Bookly.Entity.Models
         [Column("fkBranchId")]
         public long BranchId { get; set; }
 
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         public int DurationMins { get; set; } // default time for schedule creation
 

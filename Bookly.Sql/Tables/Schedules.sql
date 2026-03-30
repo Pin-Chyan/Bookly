@@ -7,6 +7,12 @@ CREATE TABLE [Schedules] (
     [DayStartTime]          TIME            NOT NULL,
     [DayEndTime]            TIME            NOT NULL,
     [SessionDurationMins]   INT             NOT NULL,
-    [RecurringDays]         INT             NOT NULL DEFAULT 0,
+    [Monday]                BIT             NOT NULL DEFAULT 0,
+    [Tuesday]               BIT             NOT NULL DEFAULT 0,
+    [Wednesday]             BIT             NOT NULL DEFAULT 0,
+    [Thursday]              BIT             NOT NULL DEFAULT 0,
+    [Friday]                BIT             NOT NULL DEFAULT 0,
+    [Saturday]              BIT             NOT NULL DEFAULT 0,
+    [Sunday]                BIT             NOT NULL DEFAULT 0,
     [CreatedAt]             DATETIME        DEFAULT GETDATE()
 );

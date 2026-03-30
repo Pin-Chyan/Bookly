@@ -1,14 +1,16 @@
 using System.Net;
+
 using Bookly.Entity.DTOs;
 using Bookly.Entity.Enums;
 using Bookly.Test.Crud;
 using Bookly.Test.Helpers;
+
 using Microsoft.AspNetCore.Mvc.Testing;
+
 using Xunit;
 
 namespace Bookly.Test.Entities
 {
-    // Prerequisites: a Slot with Id = 1 and a User (Client) with Id = 1 must exist.
     public class AppointmentCrudTest : GenericCrudTest<AppointmentDto>, IClassFixture<WebApplicationFactory<Program>>
     {
         private AppointmentDto? appointment;

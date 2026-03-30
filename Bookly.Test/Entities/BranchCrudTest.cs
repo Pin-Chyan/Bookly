@@ -1,8 +1,11 @@
 using System.Net;
+
 using Bookly.Entity.DTOs;
 using Bookly.Test.Crud;
 using Bookly.Test.Helpers;
+
 using Microsoft.AspNetCore.Mvc.Testing;
+
 using Xunit;
 
 namespace Bookly.Test.Entities
@@ -13,7 +16,9 @@ namespace Bookly.Test.Entities
 
         private const string endpoint = "/odata/Branch";
 
-        public BranchCrudTest(WebApplicationFactory<Program> factory) : base(factory) { }
+        public BranchCrudTest(WebApplicationFactory<Program> factory) : base(factory)
+        {
+        }
 
         public override async Task Create()
         {

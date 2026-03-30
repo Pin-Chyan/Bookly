@@ -40,25 +40,25 @@ namespace Bookly.Controllers
         private string GenerateJwt(User user)
         {
             var key = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(config["JwtSettings:Secret"]));
+                Encoding.UTF8.GetBytes(this.config["JwtSettings:Secret"]!));
 
             var claims = new[]
             {
             new Claim("sub",      user.Id.ToString()),
-            new Claim("branchId", user.BranchId.ToString()),
+            new Claim("branchId", user.BranchId.ToString()!),
             new Claim("role",     user.Role.ToString()),
-            new Claim("email",    user.Email),
+            new Claim("email",    user.Email!),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(JwtRegisteredClaimNames.Iat,
                 DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString())
         };
 
             var token = new JwtSecurityToken(
-                issuer: config["JwtSettings:Issuer"],
-                audience: config["JwtSettings:Audience"],
+                issuer: this.config["JwtSettings:Issuer"],
+                audience: this.config["JwtSettings:Audience"],
                 claims: claims,
                 expires: DateTime.UtcNow.AddMinutes(
-                    double.Parse(config["JwtSettings:ExpiryMinutes"])),
+                    double.Parse(this.config["JwtSettings:ExpiryMinutes"]!)),
                 signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256)
             );
 
