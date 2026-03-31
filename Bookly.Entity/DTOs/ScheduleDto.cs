@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace Bookly.Entity.DTOs
 {
     public class ScheduleDto
@@ -7,23 +5,17 @@ namespace Bookly.Entity.DTOs
         public long Id { get; set; }
 
         public long BranchId { get; set; }
-        
-        [Required]
+
         public long ServiceId { get; set; }
 
-        [Required]
         public DateOnly StartDate { get; set; }
 
-        [Required]
         public DateOnly EndDate { get; set; }
 
-        [Required]
         public TimeOnly DayStartTime { get; set; }
 
-        [Required]
         public TimeOnly DayEndTime { get; set; }
 
-        [Required]
         public int SessionDurationMins { get; set; }
 
         public bool Monday { get; set; }
@@ -40,6 +32,6 @@ namespace Bookly.Entity.DTOs
 
         public bool Sunday { get; set; }
 
-        public DateTime CreatedAt { get; set; }
+        public DateTime? CreatedAt { get; set; }
     }
 }

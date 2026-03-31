@@ -56,8 +56,12 @@ namespace Bookly.Controllers
 
         public virtual async Task<IActionResult> Post([FromBody] TDtoEntity dto)
         {
-            var validation = await this.validator.ValidateAsync(dto,
-                options => options.IncludeRuleSets(RuleSets.Create));
+            if (dto == null)
+            {
+                return BadRequest("Request body is required.");
+            }
+
+            var validation = await this.validator.ValidateAsync(dto, options => options.IncludeRuleSets(RuleSets.Create));
 
             if (!validation.IsValid)
             {
@@ -70,8 +74,12 @@ namespace Bookly.Controllers
 
         public virtual async Task<IActionResult> Put([FromRoute] long key, [FromBody] TDtoEntity dto)
         {
-            var validation = await this.validator.ValidateAsync(dto,
-                options => options.IncludeRuleSets(RuleSets.Update));
+            if (dto == null)
+            {
+                return BadRequest("Request body is required.");
+            }
+
+            var validation = await this.validator.ValidateAsync(dto, options => options.IncludeRuleSets(RuleSets.Update));
 
             if (!validation.IsValid)
             {
@@ -98,8 +106,7 @@ namespace Bookly.Controllers
             var dto = ToDto(existing);
             delta.Patch(dto);
 
-            var validation = await this.validator.ValidateAsync(dto,
-                options => options.IncludeRuleSets(RuleSets.Update));
+            var validation = await this.validator.ValidateAsync(dto, options => options.IncludeRuleSets(RuleSets.Update));
 
             if (!validation.IsValid)
             {

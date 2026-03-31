@@ -8,7 +8,11 @@ namespace Bookly.Entity.Mappings
     {
         public AppointmentMappingProfile()
         {
-            CreateMap<Appointment, AppointmentDto>().ReverseMap();
+            CreateMap<Appointment, AppointmentDto>();
+
+            CreateMap<AppointmentDto, Appointment>()
+                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
         }
     }
 }

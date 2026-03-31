@@ -1,4 +1,4 @@
-namespace Bookly.Service
+namespace Bookly.Service.Interfaces
 {
     public interface IUserContext
     {

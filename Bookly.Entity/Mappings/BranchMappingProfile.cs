@@ -8,7 +8,10 @@ namespace Bookly.Entity.Mappings
     {
         public BranchMappingProfile()
         {
-            CreateMap<Branch, BranchDto>().ReverseMap();
+            CreateMap<Branch, BranchDto>();
+
+            CreateMap<BranchDto, Branch>()
+                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore());
         }
     }
 }

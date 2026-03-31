@@ -26,11 +26,16 @@ namespace Bookly.Test.Helpers
         {
             var payload = Serialize(new { email, password });
             var response = await client.PostAsync("/api/auth/login", payload);
-            response.EnsureSuccessStatusCode();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                throw new HttpRequestException($"Login failed ({(int)response.StatusCode}): {error}");
+            }
 
             var body = await response.Content.ReadAsStringAsync();
             var result = JsonSerializer.Deserialize<JsonElement>(body, JsonOptions);
-            var token = result.GetProperty("token").GetString()!;
+            var token = result.GetProperty("accessToken").GetString()!;
 
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }

@@ -1,5 +1,4 @@
 using Bookly.Entity.Enums;
-using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
 namespace Bookly.Entity.DTOs
@@ -10,13 +9,10 @@ namespace Bookly.Entity.DTOs
 
         public long? BranchId { get; set; }
 
-        [Required]
         public string FirstName { get; set; } = string.Empty;
 
-        [Required]
         public string LastName { get; set; } = string.Empty;
 
-        [Required]
         public string Email { get; set; } = string.Empty;
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -26,6 +22,6 @@ namespace Bookly.Entity.DTOs
 
         public EnumUserRole Role { get; set; } = EnumUserRole.Client;
 
-        public DateTime CreatedAt { get; set; }
+        public DateTime? CreatedAt { get; set; }
     }
 }

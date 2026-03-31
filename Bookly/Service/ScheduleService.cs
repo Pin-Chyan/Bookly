@@ -18,6 +18,7 @@ namespace Bookly.Service
         {
             await this.repository.InsertAsync(schedule);
             await this.slotService.AddRangeAsync(GenerateSlots(schedule));
+
             return schedule;
         }
 

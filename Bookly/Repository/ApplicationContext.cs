@@ -1,6 +1,5 @@
 using Bookly.Entity.Models;
-using Bookly.Service;
-
+using Bookly.Service.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bookly.Repository
@@ -41,6 +40,9 @@ namespace Bookly.Repository
                 .HasKey(_ => _.Id);
 
             modelBuilder.Entity<Schedule>()
+                .HasKey(_ => _.Id);
+
+            modelBuilder.Entity<RefreshToken>()
                 .HasKey(_ => _.Id);
         }
 

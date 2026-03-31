@@ -17,7 +17,9 @@ namespace Bookly.Service
         public override async Task<Appointment> AddAsync(Appointment entity)
         {
             if (this.userContext.IsClient)
+            {
                 entity.ClientId = this.userContext.UserId;
+            }
 
             return await base.AddAsync(entity);
         }

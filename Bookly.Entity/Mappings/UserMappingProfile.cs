@@ -11,7 +11,8 @@ namespace Bookly.Entity.Mappings
             CreateMap<User, UserDto>();
 
             CreateMap<UserDto, User>()
-                .ForMember(dest => dest.PasswordHash, opt => opt.Ignore());
+                .ForMember(dest => dest.PasswordHash, opt => opt.Ignore())
+                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore());
         }
     }
 }

@@ -1,3 +1,4 @@
+using Bookly.Service.Interfaces;
 using System.Security.Claims;
 
 namespace Bookly.Service

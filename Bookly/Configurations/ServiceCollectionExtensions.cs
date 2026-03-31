@@ -15,6 +15,7 @@ namespace Bookly.Configurations
             services.AddScoped(typeof(IGenericService<>), typeof(GenericService<>));
 
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IRefreshTokenService, RefreshTokenService>();
             services.AddScoped<ISlotService, SlotService>();
             services.AddScoped<IAppointmentService, AppointmentService>();
             services.AddScoped<IScheduleService, ScheduleService>();

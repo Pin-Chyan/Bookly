@@ -20,5 +20,13 @@ namespace Bookly.Service
             return await query.IgnoreQueryFilters()
                               .FirstOrDefaultAsync(u => u.Email == email);
         }
+
+        public async Task<User?> GetByIdNoFilterAsync(long id)
+        {
+            var query = await this.repository.GetAllAsync();
+
+            return await query.IgnoreQueryFilters()
+                              .FirstOrDefaultAsync(u => u.Id == id);
+        }
     }
 }
