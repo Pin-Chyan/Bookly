@@ -34,7 +34,6 @@ namespace Bookly.Test.Entities
 
             // Act
             var response = await httpClient.PostAsync(endpoint, ApiTestHelper.Serialize(payload));
-            await ApiTestHelper.EnsureSuccessAsync(response);
 
             // Assert
             Assert.Equal(HttpStatusCode.Created, response.StatusCode);
