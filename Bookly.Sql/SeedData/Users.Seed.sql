@@ -1,6 +1,6 @@
 SET IDENTITY_INSERT [Users] ON;
 
--- Passwords are bcrypt hashes of 'Password123!'
+-- Passwords are bcrypt hashes of 'TestPassword123!'
 INSERT INTO [Users] ([pkUserId], [fkBranchId], [FirstName], [LastName], [Email], [PasswordHash], [PhoneNumber], [Role], [CreatedAt]) VALUES
 (1, 1, 'Alice', 'Nkosi', 'alice.nkosi@bookly.com', '$2a$11$DNIAQUscx1BWza0K23UVoOFkaSJYWFPArN4Ah8pX8jDxL80VMmR2m', '071-100-0001', 0, '2025-01-10 09:00:00'),
 (2, 1, 'Brian', 'Joubert', 'brian.joubert@bookly.com', '$2a$11$DNIAQUscx1BWza0K23UVoOFkaSJYWFPArN4Ah8pX8jDxL80VMmR2m', '071-100-0002', 1, '2025-01-11 09:00:00'),
