@@ -4,8 +4,11 @@ using Bookly.Entity.DTOs;
 using Bookly.Entity.Models;
 using Bookly.Service.Interfaces;
 
+using Microsoft.AspNetCore.Authorization;
+
 namespace Bookly.Controllers
 {
+    [Authorize(Policy = "SuperuserOrOperator")]
     public class ServiceController : ODataControllerBase<BookableServiceDto, BookableService>
     {
         private readonly IMapper mapper;

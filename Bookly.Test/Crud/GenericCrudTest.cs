@@ -1,3 +1,5 @@
+using Bookly.Test.Helpers;
+
 using Microsoft.AspNetCore.Mvc.Testing;
 
 using Xunit;
@@ -18,9 +20,15 @@ namespace Bookly.Test.Crud
             httpClient.DefaultRequestHeaders.Add("Prefer", "return=representation");
         }
 
+        protected virtual Task AuthenticateAsync()
+        {
+            return ApiTestHelper.AuthenticateAsync(httpClient, "alice.nkosi@bookly.com", "TestPassword123!");
+        }
+
         [Fact]
         public async Task CrudTest()
         {
+            await AuthenticateAsync();
             await Create();
             await Read();
             await Update();

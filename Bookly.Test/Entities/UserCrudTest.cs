@@ -27,6 +27,7 @@ namespace Bookly.Test.Entities
                 FirstName   = "Test",
                 LastName    = "User",
                 Email       = $"test.{DateTime.UtcNow.Ticks}@example.com",
+                Password    = "TestPassword123!",
                 PhoneNumber = "555-0100",
                 Role        = EnumUserRole.Client,
                 BranchId    = null,
@@ -57,6 +58,7 @@ namespace Bookly.Test.Entities
             var result = await ApiTestHelper.Deserialize<UserDto>(response);
             Assert.Equal(user.Id, result.Id);
             Assert.Equal(user.Email, result.Email);
+            Assert.Null(result.Password);
         }
 
         public override async Task Update()

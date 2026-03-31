@@ -1,16 +1,9 @@
-using Bookly.Entity.DTOs;
+using Bookly.Configurations;
 using Bookly.Entity.Mappings;
 using Bookly.Repository;
-using Bookly.Service;
-using Bookly.Service.Interfaces;
 
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.OData.ModelBuilder;
-
-using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,43 +12,19 @@ builder.Services.AddDbContext<ApplicationContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("BookingDb"));
 });
 
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options => {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["JwtSettings:Issuer"],
-            ValidAudience = builder.Configuration["JwtSettings:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(builder.Configuration["JwtSettings:Secret"]!))
-        };
-    });
+builder.Services.AddJwtAuthentication(builder.Configuration);
+builder.Services.AddCustomAuthorization();
 
 // WHY DIDINT I DO SWAGGER BEFORE? IT MAKES SO MUCH SENSE FOR API TESTING AND DOCUMENTATION
 
 builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(BranchMappingProfile).Assembly));
 
-builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-builder.Services.AddScoped(typeof(IGenericService<>), typeof(GenericService<>));
-builder.Services.AddScoped<ISlotService, SlotService>();
-builder.Services.AddScoped<IAppointmentService, AppointmentService>();
-builder.Services.AddScoped<IScheduleService, ScheduleService>();
-
-var modelBuilder = new ODataConventionModelBuilder();
-modelBuilder.EntitySet<UserDto>("User");
-modelBuilder.EntitySet<BranchDto>("Branch");
-modelBuilder.EntitySet<BookableServiceDto>("Service");
-modelBuilder.EntitySet<SlotDto>("Slot");
-modelBuilder.EntitySet<AppointmentDto>("Appointment");
-modelBuilder.EntitySet<ScheduleDto>("Schedule");
+builder.Services.AddApplicationServices();
 
 builder.Services.AddControllers()
     .AddOData(options => options
         .Select().Filter().OrderBy().Expand().Count().SetMaxTop(100)
-        .AddRouteComponents("odata", modelBuilder.GetEdmModel())
+        .AddRouteComponents("odata", ODataModelBuilderExtensions.GetEdmModel())
     );
 
 builder.Services.AddOpenApi();

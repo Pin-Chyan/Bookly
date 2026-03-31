@@ -1,5 +1,7 @@
 using Bookly.Entity.Enums;
 
+using System.Text.Json.Serialization;
+
 namespace Bookly.Entity.DTOs
 {
     public class UserDto
@@ -11,6 +13,9 @@ namespace Bookly.Entity.DTOs
         public string? LastName { get; set; }
 
         public string? Email { get; set; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? Password { get; set; }
 
         public string? PhoneNumber { get; set; }
 

@@ -1,6 +1,7 @@
 ﻿using Bookly.Entity.Models;
 using Bookly.Service.Interfaces;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Deltas;
 using Microsoft.AspNetCore.OData.Query;
@@ -8,6 +9,7 @@ using Microsoft.AspNetCore.OData.Routing.Controllers;
 
 namespace Bookly.Controllers
 {
+    [Authorize]
     public abstract class ODataControllerBase<TDtoEntity, TDbEntity> : ODataController
         where TDtoEntity : class, new()
         where TDbEntity : class, IEntity, new()
