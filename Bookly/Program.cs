@@ -20,6 +20,7 @@ builder.Services.AddCustomAuthorization();
 builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(BranchMappingProfile).Assembly));
 
 builder.Services.AddApplicationServices();
+builder.Services.AddValidation();
 
 builder.Services.AddControllers()
     .AddOData(options => options

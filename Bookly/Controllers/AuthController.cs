@@ -15,10 +15,10 @@ namespace Bookly.Controllers
     [Route("api/[controller]")]
     public class AuthController : ControllerBase
     {
-        private readonly IGenericService<User> userService;
+        private readonly IUserService userService;
         private readonly IConfiguration config;
 
-        public AuthController(IGenericService<User> userService, IConfiguration config)
+        public AuthController(IUserService userService, IConfiguration config)
         {
             this.userService = userService;
             this.config = config;
@@ -27,11 +27,12 @@ namespace Bookly.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
-            var users = await this.userService.GetAllAsync();
-            var user = users.FirstOrDefault(u => u.Email == dto.Email);
+            var user = await this.userService.GetByEmailAsync(dto.Email!);
 
             if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
+            {
                 return Unauthorized("Invalid credentials");
+            }
 
             var token = GenerateJwt(user);
             return Ok(new { token });
@@ -39,8 +40,7 @@ namespace Bookly.Controllers
 
         private string GenerateJwt(User user)
         {
-            var key = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(this.config["JwtSettings:Secret"]!));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(this.config["JwtSettings:Secret"]!));
 
             var claims = new[]
             {
@@ -49,16 +49,14 @@ namespace Bookly.Controllers
             new Claim("role",     user.Role.ToString()),
             new Claim("email",    user.Email!),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new Claim(JwtRegisteredClaimNames.Iat,
-                DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString())
+            new Claim(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString())
         };
 
             var token = new JwtSecurityToken(
                 issuer: this.config["JwtSettings:Issuer"],
                 audience: this.config["JwtSettings:Audience"],
                 claims: claims,
-                expires: DateTime.UtcNow.AddMinutes(
-                    double.Parse(this.config["JwtSettings:ExpiryMinutes"]!)),
+                expires: DateTime.UtcNow.AddMinutes(double.Parse(this.config["JwtSettings:ExpiryMinutes"]!)),
                 signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256)
             );
 

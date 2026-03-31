@@ -1,4 +1,5 @@
 using Bookly.Entity.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace Bookly.Entity.DTOs
 {
@@ -6,8 +7,10 @@ namespace Bookly.Entity.DTOs
     {
         public long Id { get; set; }
 
+        [Required]
         public long SlotId { get; set; }
 
+        [Required]
         public long ClientId { get; set; }
 
         public EnumAppointmentStatus Status { get; set; }

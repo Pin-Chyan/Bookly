@@ -4,19 +4,15 @@ using Bookly.Entity.DTOs;
 using Bookly.Entity.Models;
 using Bookly.Service.Interfaces;
 
+using FluentValidation;
+
 namespace Bookly.Controllers
 {
     public class SlotController : ODataControllerBase<SlotDto, Slot>
     {
-        private readonly IMapper mapper;
-
-        public SlotController(ISlotService service, IMapper mapper) : base(service)
+        public SlotController(ISlotService service, IMapper mapper, IValidator<SlotDto> validator)
+            : base(service, mapper, validator)
         {
-            this.mapper = mapper;
         }
-
-        protected override SlotDto ToDto(Slot entity) => this.mapper.Map<SlotDto>(entity);
-
-        protected override Slot ToEntity(SlotDto dto) => this.mapper.Map<Slot>(dto);
     }
 }

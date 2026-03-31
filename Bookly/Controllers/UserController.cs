@@ -1,8 +1,10 @@
-using AutoMapper;
-
 using Bookly.Entity.DTOs;
 using Bookly.Entity.Models;
 using Bookly.Service.Interfaces;
+
+using AutoMapper;
+
+using FluentValidation;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,18 +13,14 @@ namespace Bookly.Controllers
 {
     public class UserController : ODataControllerBase<UserDto, User>
     {
-        private readonly IMapper mapper;
-
-        public UserController(IGenericService<User> service, IMapper mapper) : base(service)
+        public UserController(IGenericService<User> service, IMapper mapper, IValidator<UserDto> validator)
+            : base(service, mapper, validator)
         {
-            this.mapper = mapper;
         }
-
-        protected override UserDto ToDto(User entity) => this.mapper.Map<UserDto>(entity);
 
         protected override User ToEntity(UserDto dto)
         {
-            var user = this.mapper.Map<User>(dto);
+            var user = base.ToEntity(dto);
             if (!string.IsNullOrWhiteSpace(dto.Password))
             {
                 user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);

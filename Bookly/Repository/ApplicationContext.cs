@@ -1,4 +1,5 @@
-﻿using Bookly.Entity.Models;
+using Bookly.Entity.Models;
+using Bookly.Service;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -6,13 +7,18 @@ namespace Bookly.Repository
 {
     public class ApplicationContext : DbContext
     {
-        public ApplicationContext(DbContextOptions<ApplicationContext> options) : base(options)
+        private readonly IUserContext userContext;
+
+        public ApplicationContext(DbContextOptions<ApplicationContext> options, IUserContext userContext)
+            : base(options)
         {
+            this.userContext = userContext;
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             this.RegisterEntities(modelBuilder);
+            this.RegisterQueryFilters(modelBuilder);
 
             base.OnModelCreating(modelBuilder);
         }
@@ -36,6 +42,33 @@ namespace Bookly.Repository
 
             modelBuilder.Entity<Schedule>()
                 .HasKey(_ => _.Id);
+        }
+
+        private void RegisterQueryFilters(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<User>().HasQueryFilter(_ =>
+                !this.userContext.IsOperator
+                || (this.userContext.BranchId.HasValue && _.BranchId == this.userContext.BranchId.Value));
+
+            modelBuilder.Entity<Branch>().HasQueryFilter(_ =>
+                !this.userContext.IsOperator
+                || (this.userContext.BranchId.HasValue && _.Id == this.userContext.BranchId.Value));
+
+            modelBuilder.Entity<Slot>().HasQueryFilter(_ =>
+                !this.userContext.IsOperator
+                || (this.userContext.BranchId.HasValue && _.BranchId == this.userContext.BranchId.Value));
+
+            modelBuilder.Entity<BookableService>().HasQueryFilter(_ =>
+                !this.userContext.IsOperator
+                || (this.userContext.BranchId.HasValue && _.BranchId == this.userContext.BranchId.Value));
+
+            modelBuilder.Entity<Schedule>().HasQueryFilter(_ =>
+                !this.userContext.IsOperator
+                || (this.userContext.BranchId.HasValue&& _.BranchId == this.userContext.BranchId.Value));
+
+            modelBuilder.Entity<Appointment>().HasQueryFilter(_ =>
+                !this.userContext.IsClient
+                || _.ClientId == this.userContext.UserId);
         }
     }
 }

@@ -13,12 +13,12 @@ namespace Bookly.Service
             this.repository = repository;
         }
 
-        public async Task<IQueryable<TEntity>> GetAllAsync()
+        public virtual async Task<IQueryable<TEntity>> GetAllAsync()
         {
             return await this.repository.GetAllAsync();
         }
 
-        public async Task<TEntity?> GetByIdAsync(long id)
+        public virtual async Task<TEntity?> GetByIdAsync(long id)
         {
             return await this.repository.GetByIdAsync(id);
         }
@@ -26,6 +26,7 @@ namespace Bookly.Service
         public virtual async Task<TEntity> AddAsync(TEntity entity)
         {
             await this.repository.InsertAsync(entity);
+
             return entity;
         }
 
@@ -34,19 +35,25 @@ namespace Bookly.Service
             await this.repository.InsertRangeAsync(entities);
         }
 
-        public async Task<TEntity?> UpdateAsync(long id, TEntity entity)
+        public virtual async Task<TEntity?> UpdateAsync(long id, TEntity entity)
         {
             var existing = await this.repository.GetByIdAsync(id);
-            if (existing == null) return null;
+            if (existing == null)
+            {
+                return null;
+            }
 
             await this.repository.UpdateAsync(entity);
             return entity;
         }
 
-        public async Task<bool> RemoveAsync(long id)
+        public virtual async Task<bool> RemoveAsync(long id)
         {
             var existing = await this.repository.GetByIdAsync(id);
-            if (existing == null) return false;
+            if (existing == null)
+            {
+                return false;
+            }
 
             await this.repository.DeleteAsync(id);
             return true;

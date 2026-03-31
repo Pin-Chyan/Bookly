@@ -6,9 +6,20 @@ namespace Bookly.Service
 {
     public class AppointmentService : GenericService<Appointment>, IAppointmentService
     {
-        public AppointmentService(IGenericRepository<Appointment> repository)
+        private readonly IUserContext userContext;
+
+        public AppointmentService(IGenericRepository<Appointment> repository, IUserContext userContext)
             : base(repository)
         {
+            this.userContext = userContext;
+        }
+
+        public override async Task<Appointment> AddAsync(Appointment entity)
+        {
+            if (this.userContext.IsClient)
+                entity.ClientId = this.userContext.UserId;
+
+            return await base.AddAsync(entity);
         }
     }
 }
