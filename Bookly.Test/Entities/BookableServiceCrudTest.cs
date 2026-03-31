@@ -27,7 +27,7 @@ namespace Bookly.Test.Entities
             var payload = new BookableServiceDto
             {
                 BranchId     = branchId,
-                Name         = "Test Service",
+                ServiceName  = "Test Service",
                 DurationMins = 60,
                 IsActive     = true
             };
@@ -38,7 +38,7 @@ namespace Bookly.Test.Entities
             // Assert
             Assert.Equal(HttpStatusCode.Created, response.StatusCode);
             service = await ApiTestHelper.Deserialize<BookableServiceDto>(response);
-            Assert.Equal(payload.Name, service.Name);
+            Assert.Equal(payload.ServiceName, service.ServiceName);
             Assert.Equal(payload.DurationMins, service.DurationMins);
             Assert.True(service.Id > 0);
         }
@@ -55,7 +55,7 @@ namespace Bookly.Test.Entities
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             var result = await ApiTestHelper.Deserialize<BookableServiceDto>(response);
             Assert.Equal(service.Id, result.Id);
-            Assert.Equal(service.Name, result.Name);
+            Assert.Equal(service.ServiceName, result.ServiceName);
         }
 
         public override async Task Update()
@@ -66,7 +66,7 @@ namespace Bookly.Test.Entities
             {
                 Id           = service.Id,
                 BranchId     = service.BranchId,
-                Name         = "Updated Service",
+                ServiceName  = "Updated Service",
                 DurationMins = 90,
                 IsActive     = service.IsActive
             };
@@ -77,7 +77,7 @@ namespace Bookly.Test.Entities
             // Assert
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             service = await ApiTestHelper.Deserialize<BookableServiceDto>(response);
-            Assert.Equal(payload.Name, service.Name);
+            Assert.Equal(payload.ServiceName, service.ServiceName);
             Assert.Equal(payload.DurationMins, service.DurationMins);
         }
 

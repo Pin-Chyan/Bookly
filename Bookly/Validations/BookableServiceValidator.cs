@@ -37,7 +37,7 @@ namespace Bookly.Validations
                 .GreaterThan(0)
                 .WithMessage(ValidationMessages.BookableService.BranchIdRequired);
 
-            RuleFor(_ => _.Name)
+            RuleFor(_ => _.ServiceName)
                 .NotEmpty()
                 .WithMessage(ValidationMessages.BookableService.NameRequired)
                 .MaximumLength(200)

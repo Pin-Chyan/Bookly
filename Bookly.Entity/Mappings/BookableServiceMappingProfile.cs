@@ -8,7 +8,9 @@ namespace Bookly.Entity.Mappings
     {
         public BookableServiceMappingProfile()
         {
-            CreateMap<BookableService, BookableServiceDto>().ReverseMap();
+            CreateMap<BookableService, BookableServiceDto>();
+
+            CreateMap<BookableServiceDto, BookableService>();
         }
     }
 }

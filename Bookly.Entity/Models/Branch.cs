@@ -8,7 +8,7 @@ namespace Bookly.Entity.Models
         [Column("pkBranchId")]
         public long Id { get; set; }
 
-        public string? Name { get; set; }
+        public string? BranchName { get; set; }
 
         public string? Address { get; set; }
 

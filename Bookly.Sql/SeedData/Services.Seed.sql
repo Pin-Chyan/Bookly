@@ -1,6 +1,6 @@
 SET IDENTITY_INSERT [Services] ON;
 
-INSERT INTO [Services] ([pkServiceId], [fkBranchId], [Name], [DurationMins], [IsActive]) VALUES
+INSERT INTO [Services] ([pkServiceId], [fkBranchId], [ServiceName], [DurationMins], [IsActive]) VALUES
 -- Branch 1 - Downtown
 (1, 1, 'Haircut', 30, 1),
 (2, 1, 'Hair Colour', 90, 1),

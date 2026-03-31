@@ -25,20 +25,21 @@ namespace Bookly.Test.Entities
             // Arrange
             var payload = new BranchDto
             {
-                Name      = "Test Branch",
-                Address   = "1 Test Avenue",
-                Phone     = "555-0100",
-                IsActive  = true,
-                CreatedAt = DateTime.UtcNow
+                BranchName  = "Test Branch",
+                Address     = "1 Test Avenue",
+                Phone       = "555-0100",
+                IsActive    = true,
+                CreatedAt   = DateTime.UtcNow
             };
 
             // Act
             var response = await httpClient.PostAsync(endpoint, ApiTestHelper.Serialize(payload));
+            await ApiTestHelper.EnsureSuccessAsync(response);
 
             // Assert
             Assert.Equal(HttpStatusCode.Created, response.StatusCode);
             branch = await ApiTestHelper.Deserialize<BranchDto>(response);
-            Assert.Equal(payload.Name, branch.Name);
+            Assert.Equal(payload.BranchName, branch.BranchName);
             Assert.Equal(payload.Address, branch.Address);
             Assert.True(branch.Id > 0);
         }
@@ -55,7 +56,7 @@ namespace Bookly.Test.Entities
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             var result = await ApiTestHelper.Deserialize<BranchDto>(response);
             Assert.Equal(branch.Id, result.Id);
-            Assert.Equal(branch.Name, result.Name);
+            Assert.Equal(branch.BranchName, result.BranchName);
         }
 
         public override async Task Update()
@@ -64,12 +65,12 @@ namespace Bookly.Test.Entities
             Assert.NotNull(branch);
             var payload = new BranchDto
             {
-                Id        = branch.Id,
-                Name      = "Updated Branch",
-                Address   = "2 Updated Road",
-                Phone     = "555-0200",
-                IsActive  = branch.IsActive,
-                CreatedAt = branch.CreatedAt
+                Id          = branch.Id,
+                BranchName  = "Updated Branch",
+                Address     = "2 Updated Road",
+                Phone       = "555-0200",
+                IsActive    = branch.IsActive,
+                CreatedAt   = branch.CreatedAt
             };
 
             // Act
@@ -78,7 +79,7 @@ namespace Bookly.Test.Entities
             // Assert
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             branch = await ApiTestHelper.Deserialize<BranchDto>(response);
-            Assert.Equal(payload.Name, branch.Name);
+            Assert.Equal(payload.BranchName, branch.BranchName);
             Assert.Equal(payload.Address, branch.Address);
         }
 

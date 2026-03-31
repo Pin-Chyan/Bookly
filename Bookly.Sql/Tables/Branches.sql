@@ -1,6 +1,6 @@
 CREATE TABLE [Branches] (
     [pkBranchId]    BIGINT          PRIMARY KEY IDENTITY(1,1),
-    [Name]          VARCHAR(150)    NOT NULL,
+    [BranchName]    VARCHAR(150)    NOT NULL,
     [Address]       VARCHAR(255),
     [Phone]         VARCHAR(20),
     [IsActive]      BIT             NOT NULL DEFAULT 1,

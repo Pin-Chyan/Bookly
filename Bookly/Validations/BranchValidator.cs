@@ -33,7 +33,7 @@ namespace Bookly.Validations
 
         private void GeneralRules()
         {
-            RuleFor(_ => _.Name)
+            RuleFor(_ => _.BranchName)
                 .NotEmpty()
                 .WithMessage(ValidationMessages.Branch.NameRequired)
                 .MaximumLength(200)
