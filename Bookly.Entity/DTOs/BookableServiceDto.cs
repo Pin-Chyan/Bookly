@@ -6,7 +6,7 @@ namespace Bookly.Entity.DTOs
 
         public long BranchId { get; set; }
 
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         public int DurationMins { get; set; }
 

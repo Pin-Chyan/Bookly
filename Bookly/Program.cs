@@ -36,13 +36,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 // WHY DIDINT I DO SWAGGER BEFORE? IT MAKES SO MUCH SENSE FOR API TESTING AND DOCUMENTATION
 
-// TODO: move to its own file register of services
+builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(BranchMappingProfile).Assembly));
+
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped(typeof(IGenericService<>), typeof(GenericService<>));
 builder.Services.AddScoped<ISlotService, SlotService>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 builder.Services.AddScoped<IScheduleService, ScheduleService>();
-builder.Services.AddAutoMapper(typeof(UserMappingProfile).Assembly);
 
 var modelBuilder = new ODataConventionModelBuilder();
 modelBuilder.EntitySet<UserDto>("User");
