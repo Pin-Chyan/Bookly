@@ -28,6 +28,13 @@ body:
       "isBlocked": false
     }
 
+docs: |
+  ## PUT Update Slot
+
+  Requires: **any authenticated user**
+
+  Use `isBlocked: true` to block a slot from being booked. Returns `404 Not Found` if the slot does not exist.
+
 settings:
   encodeUrl: true
   timeout: 0

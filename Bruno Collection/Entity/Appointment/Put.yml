@@ -25,6 +25,13 @@ body:
       "notes": "Confirmed by staff"
     }
 
+docs: |
+  ## PUT Update Appointment
+
+  Requires: **any authenticated user**
+
+  Full replacement. Returns `404 Not Found` if the appointment does not exist.
+
 settings:
   encodeUrl: true
   timeout: 0

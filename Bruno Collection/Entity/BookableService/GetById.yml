@@ -8,6 +8,13 @@ http:
   url: http://localhost:5244/odata/BookableService(1)
   auth: inherit
 
+docs: |
+  ## GET Bookable Service by ID
+
+  Requires: **any authenticated user**
+
+  Returns `404 Not Found` if the service does not exist.
+
 settings:
   encodeUrl: true
   timeout: 0

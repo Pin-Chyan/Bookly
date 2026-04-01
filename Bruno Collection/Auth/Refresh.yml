@@ -1,0 +1,43 @@
+info:
+  name: Refresh Token
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:5244/api/auth/refresh
+  auth: none
+
+headers:
+  - name: Content-Type
+    value: application/json
+    enabled: true
+
+body:
+  mode: json
+  json: |-
+    {
+      "token": "<refresh-token>"
+    }
+
+docs: |
+  ## POST Refresh Token
+
+  Exchanges a valid refresh token for a new access token and a new refresh token.
+  The old refresh token is revoked immediately upon use.
+
+  ### Response
+  ```json
+  {
+    "accessToken": "<new-jwt>",
+    "refreshToken": "<new-token>"
+  }
+  ```
+
+  Returns `401 Unauthorized` if the token is invalid or expired.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

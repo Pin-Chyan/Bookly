@@ -1,0 +1,48 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:5244/odata/Schedule
+  auth: inherit
+
+headers:
+  - name: Content-Type
+    value: application/json
+    enabled: true
+
+body:
+  mode: json
+  json: |-
+    {
+      "branchId": 1,
+      "serviceId": 1,
+      "startDate": "2026-05-01",
+      "endDate": "2026-05-31",
+      "dayStartTime": "09:00:00",
+      "dayEndTime": "17:00:00",
+      "sessionDurationMins": 30,
+      "monday": true,
+      "tuesday": true,
+      "wednesday": true,
+      "thursday": true,
+      "friday": true,
+      "saturday": false,
+      "sunday": false
+    }
+
+docs: |
+  ## POST Create Schedule
+
+  Requires role: **Operator** or **Superuser**
+
+  Defines a recurring availability window for a branch + service combination.
+  Slots are generated from this schedule based on the day flags and session duration.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

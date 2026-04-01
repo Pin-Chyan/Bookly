@@ -27,6 +27,13 @@ body:
       "isBlocked": false
     }
 
+docs: |
+  ## POST Create Slot
+
+  Requires: **any authenticated user**
+
+  Slots are normally generated automatically from a Schedule, but can also be created manually.
+
 settings:
   encodeUrl: true
   timeout: 0

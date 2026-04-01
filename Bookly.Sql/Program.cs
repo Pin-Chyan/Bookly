@@ -11,6 +11,17 @@ var orderedFiles = File.ReadAllLines(orderFile)
     .Where(line => !string.IsNullOrEmpty(line))
     .ToList();
 
+// Ensure the database exists before connecting to it
+var masterConnectionString = new SqlConnectionStringBuilder(connectionString) { InitialCatalog = "master" }.ToString();
+using (var masterConnection = new SqlConnection(masterConnectionString))
+{
+    masterConnection.Open();
+    var dbName = new SqlConnectionStringBuilder(connectionString).InitialCatalog;
+    using var createCmd = new SqlCommand($"IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = N'{dbName}') CREATE DATABASE [{dbName}];", masterConnection);
+    createCmd.ExecuteNonQuery();
+    Console.WriteLine($"Database '{dbName}' is ready.");
+}
+
 using var connection = new SqlConnection(connectionString);
 connection.Open();
 

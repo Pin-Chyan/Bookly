@@ -23,6 +23,13 @@ body:
       "isActive": true
     }
 
+docs: |
+  ## POST Create Bookable Service
+
+  Requires role: **Operator** or **Superuser**
+
+  The `serviceName` field is the display name shown to clients when booking.
+
 settings:
   encodeUrl: true
   timeout: 0

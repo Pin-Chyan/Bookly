@@ -1,0 +1,22 @@
+info:
+  name: Delete
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:5244/odata/Schedule(1)
+  auth: inherit
+
+docs: |
+  ## DELETE Schedule
+
+  Requires role: **Operator** or **Superuser**
+
+  Returns `204 No Content` on success. Returns `404 Not Found` if it does not exist.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

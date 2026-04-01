@@ -23,6 +23,11 @@ body:
       "isActive": true
     }
 
+docs: |
+  ## POST Create Branch
+
+  Requires role: **Superuser**
+
 settings:
   encodeUrl: true
   timeout: 0

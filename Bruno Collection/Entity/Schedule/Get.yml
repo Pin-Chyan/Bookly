@@ -1,0 +1,37 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+docs: |
+  ## GET All Schedules — OData
+
+  Requires role: **Operator** or **Superuser**
+
+  Defines the recurring availability windows that generate `Slot` records.
+
+  | Option | Description | Example |
+  |---|---|---|
+  | `$filter` | Filter by condition | `$filter=BranchId eq 1` |
+  | `$select` | Return specific fields only | `$select=Id,StartDate,EndDate,DayStartTime` |
+  | `$orderby` | Sort results | `$orderby=StartDate asc` |
+  | `$top` | Limit number of results | `$top=10` |
+  | `$skip` | Skip N results (pagination) | `$skip=20` |
+  | `$count` | Include total record count | `$count=true` |
+  | `$expand` | Include related entities | `$expand=Branch,Service` |
+
+  ### Examples
+  - Schedules for a branch: `GET /odata/Schedule?$filter=BranchId eq 1`
+  - Monday schedules: `GET /odata/Schedule?$filter=Monday eq true`
+  - With branch and service: `GET /odata/Schedule?$expand=Branch,Service`
+
+http:
+  method: GET
+  url: http://localhost:5244/odata/Schedule
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

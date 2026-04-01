@@ -8,6 +8,13 @@ http:
   url: http://localhost:5244/odata/Slot(1)
   auth: inherit
 
+docs: |
+  ## DELETE Slot
+
+  Requires: **any authenticated user**
+
+  Returns `204 No Content` on success. Returns `404 Not Found` if the slot does not exist.
+
 settings:
   encodeUrl: true
   timeout: 0

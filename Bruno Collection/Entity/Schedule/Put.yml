@@ -1,0 +1,48 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:5244/odata/Schedule(1)
+  auth: inherit
+
+headers:
+  - name: Content-Type
+    value: application/json
+    enabled: true
+
+body:
+  mode: json
+  json: |-
+    {
+      "id": 1,
+      "branchId": 1,
+      "serviceId": 1,
+      "startDate": "2026-05-01",
+      "endDate": "2026-05-31",
+      "dayStartTime": "09:00:00",
+      "dayEndTime": "17:00:00",
+      "sessionDurationMins": 30,
+      "monday": true,
+      "tuesday": true,
+      "wednesday": true,
+      "thursday": true,
+      "friday": true,
+      "saturday": false,
+      "sunday": false
+    }
+
+docs: |
+  ## PUT Update Schedule
+
+  Requires role: **Operator** or **Superuser**
+
+  Full replacement of the schedule record. Returns `404 Not Found` if it does not exist.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -21,11 +21,18 @@ body:
       "firstName": "John",
       "lastName": "Doe",
       "email": "john.doe@example.com",
-      "passwordHash": "hashedpassword",
+      "password": "NewPassword1!",
       "phoneNumber": "+1234567890",
-      "role": "Admin",
+      "role": 2,
       "branchId": 1
     }
+
+docs: |
+  ## PUT Update User
+
+  Requires: **any authenticated user** (Clients may only update themselves).
+
+  Omit `password` or leave it blank to keep the existing password unchanged.
 
 settings:
   encodeUrl: true

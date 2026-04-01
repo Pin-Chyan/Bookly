@@ -1,0 +1,51 @@
+info:
+  name: Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:5244/api/auth/login
+  auth: none
+
+headers:
+  - name: Content-Type
+    value: application/json
+    enabled: true
+
+body:
+  mode: json
+  json: |-
+    {
+      "email": "admin@admin.com",
+      "password": "admin001"
+    }
+
+docs: |
+  ## POST Login
+
+  Authenticates a user and returns a JWT access token and a refresh token.
+
+  ### Response
+  ```json
+  {
+    "accessToken": "<jwt>",
+    "refreshToken": "<token>"
+  }
+  ```
+
+  ### Test Accounts
+
+  | Email | Password | Role |
+  |---|---|---|
+  | `admin@admin.com` | `admin001` | Superuser |
+  | `operator@operator.com` | `operator001` | Operator |
+  | `client@client.com` | `client001` | Client |
+
+  Copy the `accessToken` value into your collection's Bearer token setting to authenticate subsequent requests.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

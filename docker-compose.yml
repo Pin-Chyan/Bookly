@@ -1,0 +1,50 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Bookly_Pass1!"
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Bookly_Pass1!" -Q "SELECT 1" -No
+      interval: 10s
+      retries: 10
+      start_period: 30s
+
+  db-init:
+    build:
+      context: .
+      dockerfile: Bookly.Sql/Dockerfile
+    environment:
+      BookingDb: "Server=db;Database=BookingsDB;User Id=sa;Password=Bookly_Pass1!;TrustServerCertificate=True;"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+
+  api:
+    build:
+      context: .
+      dockerfile: Bookly/Dockerfile
+    environment:
+      ConnectionStrings__BookingDb: "Server=db;Database=BookingsDB;User Id=sa;Password=Bookly_Pass1!;TrustServerCertificate=True;"
+      CorsSettings__AllowedOrigin: "http://localhost:5173,http://localhost:3000"
+      ASPNETCORE_URLS: "http://+:8080"
+    ports:
+      - "5244:8080"
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+
+  app:
+    profiles: [full]
+    build:
+      context: ./Bookly.App
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "http://localhost:5244"
+    ports:
+      - "3000:80"
+    depends_on:
+      - api

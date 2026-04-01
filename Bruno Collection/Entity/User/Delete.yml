@@ -8,6 +8,13 @@ http:
   url: http://localhost:5244/odata/User(1)
   auth: inherit
 
+docs: |
+  ## DELETE User
+
+  Requires: **any authenticated user**
+
+  Returns `204 No Content` on success. Returns `404 Not Found` if the user does not exist.
+
 settings:
   encodeUrl: true
   timeout: 0

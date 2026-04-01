@@ -20,11 +20,25 @@ body:
       "firstName": "John",
       "lastName": "Doe",
       "email": "john.doe@example.com",
-      "passwordHash": "hashedpassword",
+      "password": "YourPassword1!",
       "phoneNumber": "+1234567890",
-      "role": "Client",
+      "role": 2,
       "branchId": 1
     }
+
+docs: |
+  ## POST Create User
+
+  No authentication required (public registration endpoint).
+
+  Send `password` in plain text — the API hashes it with BCrypt before saving.
+
+  ### Roles
+  | Value | Name |
+  |---|---|
+  | `0` | Superuser |
+  | `1` | Operator |
+  | `2` | Client |
 
 settings:
   encodeUrl: true

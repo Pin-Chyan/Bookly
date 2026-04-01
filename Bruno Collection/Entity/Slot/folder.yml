@@ -1,7 +1,7 @@
 info:
   name: Slot
   type: folder
-  seq: 5
+  seq: 4
 
 request:
   auth: inherit

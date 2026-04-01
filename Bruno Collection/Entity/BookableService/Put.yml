@@ -24,6 +24,13 @@ body:
       "isActive": true
     }
 
+docs: |
+  ## PUT Update Bookable Service
+
+  Requires role: **Operator** or **Superuser**
+
+  Full replacement. Returns `404 Not Found` if the service does not exist.
+
 settings:
   encodeUrl: true
   timeout: 0

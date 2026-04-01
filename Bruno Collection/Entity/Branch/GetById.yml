@@ -8,6 +8,13 @@ http:
   url: http://localhost:5244/odata/Branch(1)
   auth: inherit
 
+docs: |
+  ## GET Branch by ID
+
+  Requires: **any authenticated user**
+
+  Returns `404 Not Found` if the branch does not exist.
+
 settings:
   encodeUrl: true
   timeout: 0

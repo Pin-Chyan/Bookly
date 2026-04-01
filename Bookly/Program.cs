@@ -32,8 +32,11 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddCors(options =>
 {
+    var allowedOrigins = (builder.Configuration["CorsSettings:AllowedOrigin"] ?? "http://localhost:5173")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
     options.AddPolicy("Frontend", policy =>
-        policy.WithOrigins(builder.Configuration["CorsSettings:AllowedOrigin"] ?? "http://localhost:5173")
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
