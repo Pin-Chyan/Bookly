@@ -8,7 +8,12 @@ namespace Bookly.Entity.Mappings
     {
         public SlotMappingProfile()
         {
-            CreateMap<Slot, SlotDto>().ReverseMap();
+            CreateMap<Slot, SlotDto>();
+
+            CreateMap<SlotDto, Slot>()
+                .ForMember(dest => dest.Branch, opt => opt.Ignore())
+                .ForMember(dest => dest.Service, opt => opt.Ignore())
+                .ForMember(dest => dest.Schedule, opt => opt.Ignore());
         }
     }
 }

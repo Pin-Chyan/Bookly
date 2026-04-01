@@ -1,4 +1,5 @@
 using AutoMapper;
+using AutoMapper.QueryableExtensions;
 
 using Bookly.Constants;
 using Bookly.Entity.Models;
@@ -11,6 +12,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Deltas;
 using Microsoft.AspNetCore.OData.Query;
 using Microsoft.AspNetCore.OData.Routing.Controllers;
+using Microsoft.EntityFrameworkCore;
 
 namespace Bookly.Controllers
 {
@@ -38,8 +40,9 @@ namespace Bookly.Controllers
         public virtual async Task<IActionResult> Get()
         {
             var entities = await this.service.GetAllAsync();
+            var dtos = await entities.ProjectTo<TDtoEntity>(mapper.ConfigurationProvider).ToListAsync();
 
-            return Ok(entities.Select(ToDto).AsQueryable());
+            return Ok(dtos.AsQueryable());
         }
 
         [EnableQuery]

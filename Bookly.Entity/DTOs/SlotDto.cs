@@ -17,5 +17,13 @@ namespace Bookly.Entity.DTOs
         public TimeOnly EndTime { get; set; }
 
         public bool IsBlocked { get; set; }
+
+        public bool IsBooked { get; set; }
+
+        public BranchDto? Branch { get; set; }
+
+        public BookableServiceDto? Service { get; set; }
+
+        public ScheduleDto? Schedule { get; set; }
     }
 }

@@ -15,11 +15,15 @@ namespace Bookly.Entity.Models
         [Column("fkClientId")]
         public long ClientId { get; set; }
 
+        public Slot? Slot { get; set; }
+
+        public User? Client { get; set; }
+
         public EnumAppointmentStatus Status { get; set; }
 
         public string? Notes { get; set; }
 
-        public string ConfirmationCode { get; set; } = string.Empty;
+        public string Reference { get; set; } = string.Empty;
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

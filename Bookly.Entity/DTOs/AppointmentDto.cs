@@ -14,10 +14,14 @@ namespace Bookly.Entity.DTOs
 
         public string? Notes { get; set; }
 
-        public string ConfirmationCode { get; set; } = string.Empty;
+        public string? Reference { get; set; }
 
         public DateTime? CreatedAt { get; set; }
 
         public DateTime? UpdatedAt { get; set; }
+
+        public SlotDto? Slot { get; set; }
+
+        public UserDto? Client { get; set; }
     }
 }

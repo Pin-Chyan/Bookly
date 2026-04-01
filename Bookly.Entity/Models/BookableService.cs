@@ -16,5 +16,7 @@ namespace Bookly.Entity.Models
         public int DurationMins { get; set; } // default time for schedule creation
 
         public bool IsActive { get; set; }
+
+        public Branch? Branch { get; set; }
     }
 }

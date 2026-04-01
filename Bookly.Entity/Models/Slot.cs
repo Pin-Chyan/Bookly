@@ -17,6 +17,12 @@ namespace Bookly.Entity.Models
         [Column("fkServiceId")]
         public long ServiceId { get; set; }
 
+        public Branch? Branch { get; set; }
+
+        public BookableService? Service { get; set; }
+
+        public Schedule? Schedule { get; set; }
+
         public DateOnly SlotDate { get; set; }
 
         public TimeOnly StartTime { get; set; }
@@ -24,5 +30,7 @@ namespace Bookly.Entity.Models
         public TimeOnly EndTime { get; set; }
 
         public bool IsBlocked { get; set; }
+
+        public bool IsBooked { get; set; }
     }
 }

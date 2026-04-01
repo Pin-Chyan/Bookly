@@ -11,7 +11,9 @@ namespace Bookly.Entity.Mappings
             CreateMap<Schedule, ScheduleDto>();
 
             CreateMap<ScheduleDto, Schedule>()
-                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore());
+                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.Branch, opt => opt.Ignore())
+                .ForMember(dest => dest.Service, opt => opt.Ignore());
         }
     }
 }

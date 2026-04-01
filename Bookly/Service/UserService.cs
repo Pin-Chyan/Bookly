@@ -8,8 +8,33 @@ namespace Bookly.Service
 {
     public class UserService : GenericService<User>, IUserService
     {
-        public UserService(IGenericRepository<User> repository) : base(repository)
+        private readonly IUserContext userContext;
+
+        public UserService(IGenericRepository<User> repository, IUserContext userContext) : base(repository)
         {
+            this.userContext = userContext;
+        }
+
+        public override async Task<User?> UpdateAsync(long id, User entity)
+        {
+            if (this.userContext.IsClient && id != this.userContext.UserId)
+            {
+                return null;
+            }
+
+            var existing = await this.repository.GetByIdAsync(id);
+            if (existing == null)
+            {
+                return null;
+            }
+
+            if (string.IsNullOrEmpty(entity.PasswordHash))
+            {
+                entity.PasswordHash = existing.PasswordHash;
+            }
+
+            await this.repository.UpdateAsync(entity);
+            return entity;
         }
         
         public async Task<User?> GetByEmailAsync(string email)

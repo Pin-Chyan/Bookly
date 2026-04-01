@@ -14,6 +14,10 @@ namespace Bookly.Entity.Models
         [Column("fkServiceId")]
         public long ServiceId { get; set; }
 
+        public Branch? Branch { get; set; }
+
+        public BookableService? Service { get; set; }
+
         public DateOnly StartDate { get; set; }
 
         public DateOnly EndDate { get; set; }

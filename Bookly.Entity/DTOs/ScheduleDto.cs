@@ -33,5 +33,9 @@ namespace Bookly.Entity.DTOs
         public bool Sunday { get; set; }
 
         public DateTime? CreatedAt { get; set; }
+
+        public BranchDto? Branch { get; set; }
+
+        public BookableServiceDto? Service { get; set; }
     }
 }

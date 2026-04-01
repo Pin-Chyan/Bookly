@@ -23,5 +23,7 @@ namespace Bookly.Entity.DTOs
         public EnumUserRole Role { get; set; } = EnumUserRole.Client;
 
         public DateTime? CreatedAt { get; set; }
+
+        public BranchDto? Branch { get; set; }
     }
 }

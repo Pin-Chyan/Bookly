@@ -7,6 +7,7 @@ using Bookly.Service.Interfaces;
 using FluentValidation;
 
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Bookly.Controllers
 {
@@ -17,5 +18,8 @@ namespace Bookly.Controllers
             : base(service, mapper, validator)
         {
         }
+
+        [Authorize]
+        public override Task<IActionResult> Get() => base.Get();
     }
 }

@@ -1,5 +1,6 @@
 using Bookly.Constants;
 using Bookly.Entity.DTOs;
+using Bookly.Service.Interfaces;
 
 using FluentValidation;
 
@@ -7,11 +8,19 @@ namespace Bookly.Validations
 {
     public class UserValidator : AbstractValidator<UserDto>
     {
-        public UserValidator()
+        private readonly IUserService userService;
+
+        public UserValidator(IUserService userService)
         {
+            this.userService = userService;
+
             RuleSet("Create", () =>
             {
                 GeneralRules();
+
+                RuleFor(_ => _.Email)
+                    .MustAsync(async (email, ct) => await this.userService.GetByEmailAsync(email) == null)
+                    .WithMessage(ValidationMessages.User.EmailAlreadyExists);
 
                 RuleFor(_ => _.Password)
                     .NotEmpty()
@@ -29,6 +38,14 @@ namespace Bookly.Validations
                     .WithMessage(ValidationMessages.User.IdRequired);
 
                 GeneralRules();
+
+                RuleFor(_ => _.Email)
+                    .MustAsync(async (dto, email, ct) =>
+                    {
+                        var existing = await this.userService.GetByEmailAsync(email);
+                        return existing == null || existing.Id == dto.Id;
+                    })
+                    .WithMessage(ValidationMessages.User.EmailAlreadyExists);
 
                 RuleFor(_ => _.Password)
                     .MinimumLength(8)

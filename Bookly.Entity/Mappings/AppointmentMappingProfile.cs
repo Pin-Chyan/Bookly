@@ -11,8 +11,11 @@ namespace Bookly.Entity.Mappings
             CreateMap<Appointment, AppointmentDto>();
 
             CreateMap<AppointmentDto, Appointment>()
+                .ForMember(dest => dest.Reference, opt => opt.Ignore())
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-                .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+                .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.Slot, opt => opt.Ignore())
+                .ForMember(dest => dest.Client, opt => opt.Ignore());
         }
     }
 }

@@ -6,5 +6,6 @@ CREATE TABLE [Slots] (
     [SlotDate]          DATE            NOT NULL,
     [StartTime]         TIME            NOT NULL,
     [EndTime]           TIME            NOT NULL,
-    [IsBlocked]         BIT             NOT NULL DEFAULT 0
+    [IsBlocked]         BIT             NOT NULL DEFAULT 0,
+    [IsBooked]          BIT             NOT NULL DEFAULT 0
 );

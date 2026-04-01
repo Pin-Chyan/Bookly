@@ -15,9 +15,10 @@ namespace Bookly.Test.Entities
     {
         private AppointmentDto? appointment;
 
-        private const string endpoint = "/odata/Appointment";
-        private const long   slotId   = 1;
-        private const long   clientId = 1;
+        private const string endpoint     = "/odata/Appointment";
+        private const string slotEndpoint = "/odata/Slot";
+        private const long   slotId       = 2;
+        private const long   clientId     = 1;
 
         public AppointmentCrudTest(WebApplicationFactory<Program> factory) : base(factory) { }
 
@@ -28,10 +29,9 @@ namespace Bookly.Test.Entities
             {
                 SlotId           = slotId,
                 ClientId         = clientId,
-                Status           = EnumAppointmentStatus.Booked,
-                Notes            = "Test appointment",
-                ConfirmationCode = "TEST-001",
-                CreatedAt        = DateTime.UtcNow,
+                Status    = EnumAppointmentStatus.Booked,
+                Notes     = "Test appointment",
+                CreatedAt = DateTime.UtcNow,
                 UpdatedAt        = DateTime.UtcNow
             };
 
@@ -44,6 +44,12 @@ namespace Bookly.Test.Entities
             Assert.Equal(payload.Status, appointment.Status);
             Assert.Equal(payload.Notes, appointment.Notes);
             Assert.True(appointment.Id > 0);
+            Assert.Equal($"DBH-{appointment.Id}", appointment.Reference);
+
+            var slotResponse = await httpClient.GetAsync($"{slotEndpoint}({slotId})");
+            Assert.Equal(HttpStatusCode.OK, slotResponse.StatusCode);
+            var bookedSlot = await ApiTestHelper.Deserialize<SlotDto>(slotResponse);
+            Assert.True(bookedSlot.IsBooked);
         }
 
         public override async Task Read()
@@ -70,11 +76,10 @@ namespace Bookly.Test.Entities
                 Id               = appointment.Id,
                 SlotId           = appointment.SlotId,
                 ClientId         = appointment.ClientId,
-                Status           = EnumAppointmentStatus.Unavailable,
-                Notes            = "Updated notes",
-                ConfirmationCode = appointment.ConfirmationCode,
-                CreatedAt        = appointment.CreatedAt,
-                UpdatedAt        = DateTime.UtcNow
+                Status    = EnumAppointmentStatus.Unavailable,
+                Notes     = "Updated notes",
+                CreatedAt = appointment.CreatedAt,
+                UpdatedAt = DateTime.UtcNow
             };
 
             // Act
@@ -100,6 +105,11 @@ namespace Bookly.Test.Entities
             // Assert
             Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
             Assert.Equal(HttpStatusCode.NotFound,  getResponse.StatusCode);
+
+            var slotResponse = await httpClient.GetAsync($"{slotEndpoint}({slotId})");
+            Assert.Equal(HttpStatusCode.OK, slotResponse.StatusCode);
+            var freedSlot = await ApiTestHelper.Deserialize<SlotDto>(slotResponse);
+            Assert.False(freedSlot.IsBooked);
         }
     }
 }

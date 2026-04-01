@@ -11,5 +11,7 @@ namespace Bookly.Entity.DTOs
         public int DurationMins { get; set; }
 
         public bool IsActive { get; set; } = true;
+
+        public BranchDto? Branch { get; set; }
     }
 }

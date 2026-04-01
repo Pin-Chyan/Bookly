@@ -4,7 +4,7 @@ CREATE TABLE [Appointments] (
     [fkClientId]            BIGINT          NOT NULL FOREIGN KEY REFERENCES [Users]([pkUserId]),
     [Status]                INT             NOT NULL DEFAULT 0,
     [Notes]                 VARCHAR(MAX),
-    [ConfirmationCode]      VARCHAR(50)     UNIQUE NOT NULL,
+    [Reference]             VARCHAR(200)    NOT NULL DEFAULT '',
     [CreatedAt]             DATETIME        DEFAULT GETDATE(),
     [UpdatedAt]             DATETIME        DEFAULT GETDATE()
 );

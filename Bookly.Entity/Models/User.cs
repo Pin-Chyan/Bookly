@@ -12,6 +12,8 @@ namespace Bookly.Entity.Models
         [Column("fkBranchId")]
         public long? BranchId { get; set; }
 
+        public Branch? Branch { get; set; }
+
         public string? FirstName { get; set; }
 
         public string? LastName { get; set; }

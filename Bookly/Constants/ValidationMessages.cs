@@ -13,6 +13,7 @@ namespace Bookly.Constants
             public const string EmailRequired           = "Email is required.";
             public const string EmailInvalidFormat      = "Email must be a valid email address.";
             public const string EmailMaxLength          = "Email must not exceed 255 characters.";
+            public const string EmailAlreadyExists      = "A user with this email address already exists.";
 
             public const string PasswordRequired        = "Password is required.";
             public const string PasswordMinLength       = "Password must be at least 8 characters.";

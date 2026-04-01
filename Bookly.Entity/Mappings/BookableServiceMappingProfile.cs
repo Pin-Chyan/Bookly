@@ -10,7 +10,8 @@ namespace Bookly.Entity.Mappings
         {
             CreateMap<BookableService, BookableServiceDto>();
 
-            CreateMap<BookableServiceDto, BookableService>();
+            CreateMap<BookableServiceDto, BookableService>()
+                .ForMember(dest => dest.Branch, opt => opt.Ignore());
         }
     }
 }

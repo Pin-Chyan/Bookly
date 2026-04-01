@@ -1,8 +1,8 @@
+using AutoMapper;
+
 using Bookly.Entity.DTOs;
 using Bookly.Entity.Models;
 using Bookly.Service.Interfaces;
-
-using AutoMapper;
 
 using FluentValidation;
 
@@ -13,7 +13,7 @@ namespace Bookly.Controllers
 {
     public class UserController : ODataControllerBase<UserDto, User>
     {
-        public UserController(IGenericService<User> service, IMapper mapper, IValidator<UserDto> validator)
+        public UserController(IUserService service, IMapper mapper, IValidator<UserDto> validator)
             : base(service, mapper, validator)
         {
         }
@@ -29,6 +29,9 @@ namespace Bookly.Controllers
             return user;
         }
 
+        [Authorize(Policy = "SuperuserOrOperator")]
+        public override Task<IActionResult> Get() => base.Get();
+        
         [AllowAnonymous]
         public override Task<IActionResult> Post([FromBody] UserDto dto) => base.Post(dto);
     }
