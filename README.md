@@ -9,6 +9,16 @@ A booking management API built with ASP.NET Core (.NET 10) + React/Vite frontend
 ### Prerequisites
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- Clone [Bookly.App](https://github.com/Pin-Chyan/Bookly.App) into the same parent directory, so it sits alongside `Bookly`, `Bookly.Entity`, `Bookly.Sql`, and `Bookly.Test`:
+
+```
+Bookly/
+├── Bookly/
+├── Bookly.App/
+├── Bookly.Entity/
+├── Bookly.Sql/
+└── Bookly.Test/
+```
 
 ### Quick Start
 
