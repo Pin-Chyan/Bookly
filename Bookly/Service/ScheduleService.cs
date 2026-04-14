@@ -16,8 +16,14 @@ namespace Bookly.Service
 
         public override async Task<Schedule> AddAsync(Schedule schedule)
         {
-            await this.repository.InsertAsync(schedule);
-            await this.slotService.AddRangeAsync(GenerateSlots(schedule));
+            await this.repository.ExecuteInTransactionAsync(async () =>
+            {
+                await this.repository.InsertAsync(schedule);
+                await this.repository.SaveChangesAsync();
+
+                await this.slotService.StageRangeAsync(GenerateSlots(schedule));
+                await this.repository.SaveChangesAsync();
+            });
 
             return schedule;
         }

@@ -34,6 +34,7 @@ namespace Bookly.Service
             }
 
             await this.repository.UpdateAsync(entity);
+            await this.repository.SaveChangesAsync();
             return entity;
         }
         

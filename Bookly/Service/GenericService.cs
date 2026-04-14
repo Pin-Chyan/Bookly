@@ -26,11 +26,18 @@ namespace Bookly.Service
         public virtual async Task<TEntity> AddAsync(TEntity entity)
         {
             await this.repository.InsertAsync(entity);
+            await this.repository.SaveChangesAsync();
 
             return entity;
         }
 
         public async Task AddRangeAsync(IEnumerable<TEntity> entities)
+        {
+            await this.repository.InsertRangeAsync(entities);
+            await this.repository.SaveChangesAsync();
+        }
+
+        public async Task StageRangeAsync(IEnumerable<TEntity> entities)
         {
             await this.repository.InsertRangeAsync(entities);
         }
@@ -44,6 +51,7 @@ namespace Bookly.Service
             }
 
             await this.repository.UpdateAsync(entity);
+            await this.repository.SaveChangesAsync();
             return entity;
         }
 
@@ -56,6 +64,7 @@ namespace Bookly.Service
             }
 
             await this.repository.DeleteAsync(id);
+            await this.repository.SaveChangesAsync();
             return true;
         }
     }

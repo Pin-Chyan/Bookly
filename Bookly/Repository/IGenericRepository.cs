@@ -15,5 +15,9 @@ using Bookly.Entity.Models;
         Task UpdateAsync(TEntity entity);
 
         Task DeleteAsync(long id);
+
+        Task SaveChangesAsync();
+
+        Task ExecuteInTransactionAsync(Func<Task> operation);
     }
 }

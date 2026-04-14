@@ -26,22 +26,33 @@ namespace Bookly.Repository
                 .FirstOrDefaultAsync(_ => _.Id == id);
         }
 
-        public async Task InsertAsync(TEntity entity)
+        public Task InsertAsync(TEntity entity)
         {
             this.context.Set<TEntity>().Add(entity);
-            await this.context.SaveChangesAsync();
+            return Task.CompletedTask;
         }
 
-        public async Task InsertRangeAsync(IEnumerable<TEntity> entities)
+        public Task InsertRangeAsync(IEnumerable<TEntity> entities)
         {
             this.context.Set<TEntity>().AddRange(entities);
-            await this.context.SaveChangesAsync();
+            return Task.CompletedTask;
         }
 
-        public async Task UpdateAsync(TEntity entity)
+        public Task UpdateAsync(TEntity entity)
         {
-            this.context.Set<TEntity>().Update(entity);
-            await this.context.SaveChangesAsync();
+            var tracked = this.context.ChangeTracker.Entries<TEntity>()
+                .FirstOrDefault(e => e.Entity.Id == entity.Id);
+
+            if (tracked != null)
+            {
+                tracked.CurrentValues.SetValues(entity);
+            }
+            else
+            {
+                this.context.Set<TEntity>().Update(entity);
+            }
+
+            return Task.CompletedTask;
         }
 
         public async Task DeleteAsync(long id)
@@ -51,9 +62,21 @@ namespace Bookly.Repository
             if (entity != null)
             {
                 this.context.Set<TEntity>().Remove(entity);
-
-                await this.context.SaveChangesAsync();
             }
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await this.context.SaveChangesAsync();
+        }
+
+        public async Task ExecuteInTransactionAsync(Func<Task> operation)
+        {
+            await using var transaction = await this.context.Database.BeginTransactionAsync();
+
+            await operation();
+            
+            await transaction.CommitAsync();
         }
     }
 }

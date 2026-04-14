@@ -12,6 +12,8 @@ namespace Bookly.Service.Interfaces
 
         Task AddRangeAsync(IEnumerable<TEntity> entities);
 
+        Task StageRangeAsync(IEnumerable<TEntity> entities);
+
         Task<TEntity?> UpdateAsync(long id, TEntity entity);
 
         Task<bool> RemoveAsync(long id);
